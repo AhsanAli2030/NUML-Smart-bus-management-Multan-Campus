@@ -1,0 +1,72 @@
+{
+  "kind": "stateMachine",
+  "name": "transportApplicationFlow",
+  "label": "Transport application lifecycle",
+  "subject": "TransportApplication",
+  "initial": "PENDING",
+  "states": ["PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED", "CANCELLED"],
+  "final": ["REJECTED", "CANCELLED"],
+  "transitions": [
+    {"action": "startReview", "label": "Start review", "from": ["PENDING"], "to": "UNDER_REVIEW", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [
+      {"set": {"underReviewAt": "$now"}},
+      {"notify": {
+        "to": {"roles": ["STUDENT"]},
+        "title": "Your transport application is under review.",
+        "kind": "transportApplications"
+      }}
+    ]},
+    {"action": "approveApplication", "label": "Approve", "from": ["UNDER_REVIEW"], "to": "APPROVED", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [
+      {"set": {"approvedAt": "$now"}},
+      {"notify": {
+        "to": {"roles": ["STUDENT"]},
+        "title": "Your transport application is approved.",
+        "kind": "transportApplications"
+      }}
+    ]},
+    {"action": "rejectApplication", "label": "Reject", "from": ["PENDING", "UNDER_REVIEW"], "to": "REJECTED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [
+      {"set": {"rejectedAt": "$now", "stateNote": "$note"}},
+      {"notify": {
+        "to": {"roles": ["STUDENT"]},
+        "title": "Your transport application was rejected.",
+        "kind": "transportApplications"
+      }}
+    ]},
+    {
+      "action": "cancelApplication",
+      "label": "Cancel application",
+      "from": ["PENDING"],
+      "to": "CANCELLED",
+      "roles": "STUDENT",
+      "pre": {"where": [
+        {"test": {"$row.student.user": "$actor.id"}, "message": "Only the student on this transport application can do this."}
+      ]},
+      "effects": [{"set": {"cancelledAt": "$now"}}],
+      "ui": {"confirm": "Cancel this application?"}
+    }
+  ],
+  "procedures": [
+    {
+      "name": "issueCard",
+      "label": "Issue bus card",
+      "subject": "TransportApplication",
+      "roles": "ADMIN|TRANSPORT_HEAD",
+      "when": ["APPROVED"],
+      "input": {"bus": {"type": "ref", "entity": "Bus", "required": true, "label": "Bus"}, "validUntil": {"type": "date", "required": true, "label": "Valid until"}},
+      "steps": [
+        {"find": "Bus", "id": "$input.bus", "as": "b"},
+        {"assert": {"$b.state": "ACTIVE"}, "message": "This bus is not available."},
+        {
+          "create": "BusCard",
+          "data": {"bus": "$input.bus", "route": "$row.route", "student": "$row.student", "validUntil": "$input.validUntil", "application": "$row.id"},
+          "as": "card"
+        },
+        {"notify": {
+          "to": {"roles": ["STUDENT"]},
+          "title": "Your digital bus card has been issued.",
+          "kind": "transportApplications"
+        }}
+      ],
+      "returns": {"id": "$card.id"}
+    }
+  ]
+}

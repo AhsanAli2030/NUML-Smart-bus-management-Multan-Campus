@@ -1,0 +1,173 @@
+.leaflet-container.tk-map {
+  font: inherit;
+  background: #dfe6ea;
+  outline-offset: -3px;
+}
+.dark .leaflet-container.tk-map {
+  background: #0c1a29;
+}
+.tk-map .leaflet-tile-pane {
+  filter: saturate(0.72) contrast(0.96) brightness(1.04);
+}
+.dark .tk-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(185deg) saturate(0.45) brightness(0.86) contrast(0.9);
+}
+.tk-map .leaflet-control-attribution {
+  font-size: 0.6875rem;
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  color: var(--muted-foreground);
+  border-top-left-radius: 0.375rem;
+  padding: 0.125rem 0.5rem;
+}
+.tk-map .leaflet-control-attribution a {
+  color: inherit;
+  text-decoration: underline;
+}
+.tk-map .leaflet-marker-icon:focus-visible {
+  outline: none;
+}
+
+.tk-bus {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+.tk-glide .tk-bus {
+  transition: transform 1.2s linear;
+}
+.tk-bus-face {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: #0b3d73;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgb(5 20 38 / 0.42);
+  position: relative;
+}
+.tk-bus-face svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.tk-bus-face::after {
+  content: '';
+  position: absolute;
+  top: -0.4375rem;
+  right: -0.4375rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border-radius: 99px;
+  border: 2.5px solid #fff;
+  background: #7b8a9c;
+}
+.tk-bus[data-motion='moving'] .tk-bus-face::after {
+  background: #17a05d;
+}
+.tk-bus[data-motion='stopped'] .tk-bus-face::after {
+  background: #e08a00;
+}
+.tk-bus[data-motion='offline'] .tk-bus-face {
+  background: #5d6d80;
+}
+.tk-bus-name {
+  margin-top: 0.25rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: #092a4b;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgb(5 20 38 / 0.35);
+}
+.tk-bus[data-chosen='true'] {
+  z-index: 1000 !important;
+}
+.tk-bus[data-chosen='true'] .tk-bus-face {
+  background: #092a4b;
+  border-color: #e0b43a;
+  width: 3.125rem;
+  height: 3.125rem;
+}
+.tk-bus[data-chosen='true'] .tk-bus-name {
+  background: #092a4b;
+  color: #fff;
+}
+.tk-bus:focus-visible .tk-bus-face {
+  box-shadow: 0 0 0 4px #e0b43a;
+}
+
+.tk-stop {
+  display: grid !important;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 99px;
+  border: 3px solid #0b3d73;
+  background: #fff;
+  color: #0b3d73;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgb(5 20 38 / 0.35);
+}
+.tk-stop[data-kind='end'] {
+  background: #0b3d73;
+  color: #fff;
+  border-color: #fff;
+}
+.tk-stop[data-kind='next'] {
+  background: #e0b43a;
+  color: #092a4b;
+  border-color: #092a4b;
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.8125rem;
+}
+.tk-stop[data-kind='mine'] {
+  background: #c19100;
+  color: #fff;
+  border-color: #fff;
+  width: 2rem;
+  height: 2rem;
+}
+.tk-stop:focus-visible {
+  box-shadow: 0 0 0 4px #e0b43a;
+}
+
+.tk-me {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 99px;
+  background: #1a73e8;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 6px rgb(5 20 38 / 0.5);
+}
+
+.tk-map .leaflet-tooltip {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  background: #092a4b;
+  box-shadow: 0 4px 14px rgb(5 20 38 / 0.3);
+}
+.tk-map .leaflet-tooltip-top::before {
+  border-top-color: #092a4b;
+}
+.tk-map .leaflet-tooltip small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #cfdbe8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-glide .tk-bus {
+    transition: none;
+  }
+}

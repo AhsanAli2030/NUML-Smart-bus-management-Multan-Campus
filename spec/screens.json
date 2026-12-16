@@ -1,0 +1,4138 @@
+{
+  "pages": [
+    {
+      "id": "sign-in",
+      "surface": "entry",
+      "path": "/",
+      "title": "Sign in",
+      "kind": "auth",
+      "about": "Sign in with email and password; students can go on to create an account.",
+      "map": {
+        "sections": [
+          {
+            "id": "sign-in-form",
+            "title": "Sign in",
+            "intent": "Enter email and password to reach your area; each role lands on its own home.",
+            "links": [
+              "sign-up"
+            ]
+          },
+          {
+            "id": "new-student",
+            "title": "New student?",
+            "intent": "Students without an account are pointed to create one.",
+            "links": [
+              "sign-up"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sign-up",
+      "surface": "entry",
+      "path": "/sign-up",
+      "title": "Student sign-up",
+      "kind": "auth",
+      "about": "A student registers with student ID, name, department, program, semester and session; staff then approve the ID.",
+      "map": {
+        "sections": [
+          {
+            "id": "student-identity",
+            "title": "Who you are",
+            "intent": "Student enters their student ID, name and email to register.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "studentId",
+                "firstName",
+                "lastName",
+                "email"
+              ]
+            }
+          },
+          {
+            "id": "academic-details",
+            "title": "Your studies",
+            "intent": "Student gives department, program, semester and session so staff can check the ID.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "department",
+                "program",
+                "semester",
+                "sessionYear"
+              ]
+            }
+          },
+          {
+            "id": "after-sign-up",
+            "title": "What happens next",
+            "intent": "Explains that staff approve the student ID before an application can be made, with a link back to sign in.",
+            "links": [
+              "sign-in"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "verify-card",
+      "surface": "entry",
+      "path": "/verify/[code]",
+      "title": "Verify bus card",
+      "kind": "record",
+      "entity": "BusCard",
+      "about": "Public result page opened by scanning a card's QR: shows a clear valid, suspended, revoked or expired verdict with card number and valid-until date, and no personal details.",
+      "lead": "Scanned from a QR code: is this card valid today?",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "verdict",
+            "title": "Card verdict",
+            "intent": "Show at a glance whether the scanned card is valid, suspended, revoked or expired, with card number and valid-until date; no personal details.",
+            "shows": {
+              "entity": "BusCard",
+              "fields": [
+                "reference",
+                "validUntil",
+                "activeAt",
+                "suspendedAt",
+                "revokedAt",
+                "expiredAt"
+              ],
+              "filter": "the one card matching the scanned code"
+            }
+          },
+          {
+            "id": "not-found",
+            "title": "Card not recognised",
+            "intent": "Tell the scanner clearly when the code matches no card.",
+            "links": [
+              "sign-in"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-home",
+      "surface": "student",
+      "path": "/my",
+      "title": "My transport",
+      "kind": "dashboard",
+      "about": "Student's start: application status and next step, voucher status, bus card summary, and a small live map of their bus with link to full tracking, plus unread notifications.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "next-step",
+            "title": "Your application",
+            "intent": "Show the latest application status and the next step; start or open an application.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "route.name",
+                "semester",
+                "underReviewAt",
+                "approvedAt",
+                "rejectedAt",
+                "adminRemarks"
+              ],
+              "filter": "this student's latest application"
+            },
+            "links": [
+              "student-application",
+              "student-applications",
+              "student-application-new"
+            ]
+          },
+          {
+            "id": "voucher-status",
+            "title": "Fee voucher",
+            "intent": "Show voucher status and rejection reason; upload a new one when needed.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "reference",
+                "amount",
+                "verifiedAt",
+                "rejectedAt",
+                "rejectionReason"
+              ],
+              "filter": "this student's latest voucher"
+            },
+            "links": [
+              "student-vouchers",
+              "student-voucher-new"
+            ]
+          },
+          {
+            "id": "card-summary",
+            "title": "Bus card",
+            "intent": "Summarise the bus card and open it.",
+            "shows": {
+              "entity": "BusCard",
+              "fields": [
+                "reference",
+                "bus.busNumber",
+                "route.name",
+                "validUntil"
+              ],
+              "filter": "this student's current card"
+            },
+            "links": [
+              "student-card"
+            ]
+          },
+          {
+            "id": "bus-map",
+            "title": "Your bus now",
+            "intent": "Small live map of the assigned bus, linking to full tracking.",
+            "shows": {
+              "entity": "LiveBusLocation",
+              "fields": [
+                "position",
+                "speed",
+                "recordedAt"
+              ],
+              "filter": "latest fix for this student's bus"
+            },
+            "links": [
+              "student-track"
+            ],
+            "uses": [
+              "map"
+            ]
+          },
+          {
+            "id": "unread",
+            "title": "Notifications",
+            "intent": "Unread notifications at a glance.",
+            "links": [
+              "student-notifications"
+            ],
+            "uses": [
+              "notificationCenter"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-routes",
+      "surface": "student",
+      "path": "/my/routes",
+      "title": "Browse routes",
+      "kind": "list",
+      "entity": "Route",
+      "about": "Routes with code, start and end, journey time and fare; open one to see its ordered stops.",
+      "lead": "Every route the university runs, with its fare and journey time.",
+      "empty": "No routes are published yet. Check back once the transport office adds them.",
+      "map": {
+        "sections": [
+          {
+            "id": "routes-list",
+            "title": "Bus routes",
+            "intent": "Student browses routes and opens one to see its ordered stops.",
+            "shows": {
+              "entity": "Route",
+              "fields": [
+                "routeCode",
+                "name",
+                "startPoint",
+                "endPoint",
+                "estimatedTime",
+                "fareAmount"
+              ],
+              "filter": "routes that are active, by route code"
+            },
+            "links": [
+              "student-route"
+            ]
+          },
+          {
+            "id": "routes-empty",
+            "title": "No routes available",
+            "intent": "Shown when no route is running; tells the student to check back later.",
+            "links": [
+              "student-home"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-route",
+      "surface": "student",
+      "path": "/my/routes/[id]",
+      "title": "·",
+      "kind": "record",
+      "entity": "Route",
+      "about": "One route: fare, distance, journey time and its ordered stops shown as a list and as pins on a map (map element), with an Apply button.",
+      "lead": "Stops in order, on a list and on a map.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "route-summary",
+            "title": "Route",
+            "intent": "Show fare, distance and journey time, and let the student apply.",
+            "shows": {
+              "entity": "Route",
+              "fields": [
+                "routeCode",
+                "name",
+                "startPoint",
+                "endPoint",
+                "fareAmount",
+                "distanceKm",
+                "estimatedTime",
+                "description"
+              ]
+            },
+            "links": [
+              "student-application-new",
+              "student-routes"
+            ]
+          },
+          {
+            "id": "stops-list",
+            "title": "Stops in order",
+            "intent": "Ordered stops with landmark and minutes from start.",
+            "shows": {
+              "entity": "RouteStop",
+              "fields": [
+                "stopOrder",
+                "stopName",
+                "landmark",
+                "estimatedETA"
+              ],
+              "filter": "this route's stops by order"
+            }
+          },
+          {
+            "id": "stops-map",
+            "title": "Stops on the map",
+            "intent": "See the stops as pins along the route.",
+            "shows": {
+              "entity": "RouteStop",
+              "fields": [
+                "stopName",
+                "location"
+              ],
+              "filter": "this route's stops"
+            },
+            "uses": [
+              "map"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-applications",
+      "surface": "student",
+      "path": "/my/applications",
+      "title": "My applications",
+      "kind": "list",
+      "entity": "TransportApplication",
+      "about": "Own applications with number, route, semester and status; apply for a route and cancel while pending.",
+      "lead": "Your transport requests and where each one stands.",
+      "empty": "You haven't applied yet. Pick a route and send your first application.",
+      "map": {
+        "sections": [
+          {
+            "id": "my-applications",
+            "title": "My applications",
+            "intent": "Student sees their own applications with status, opens one, and cancels while pending.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "route.name",
+                "semester",
+                "academicYear",
+                "approvedAt",
+                "rejectedAt",
+                "cancelledAt"
+              ],
+              "filter": "this student's applications, newest first"
+            },
+            "actions": [
+              "cancelApplication"
+            ],
+            "links": [
+              "student-application",
+              "student-application-new"
+            ]
+          },
+          {
+            "id": "applications-empty",
+            "title": "No applications yet",
+            "intent": "Prompts the student to pick a route and apply.",
+            "links": [
+              "student-application-new",
+              "student-routes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-application-new",
+      "surface": "student",
+      "path": "/my/applications/new",
+      "title": "Apply for transport",
+      "kind": "form",
+      "entity": "TransportApplication",
+      "about": "Form to choose a route, academic year, semester, pickup and drop-off stops and remarks.",
+      "lead": "Choose a route, your stops and the semester.",
+      "map": {
+        "sections": [
+          {
+            "id": "route-and-term",
+            "title": "Route and semester",
+            "intent": "Choose the route and say which academic year and semester the pass is for.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "route",
+                "academicYear",
+                "semester"
+              ]
+            },
+            "links": [
+              "student-routes"
+            ]
+          },
+          {
+            "id": "stops",
+            "title": "Pickup and drop-off",
+            "intent": "Pick where you board and get off from the chosen route's stops.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "pickupStop",
+                "dropoffStop"
+              ],
+              "filter": "stops of the chosen route, by stop order"
+            }
+          },
+          {
+            "id": "remarks",
+            "title": "Remarks and submit",
+            "intent": "Add any note for the office and submit the application.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "remarks"
+              ]
+            },
+            "links": [
+              "student-applications"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-application",
+      "surface": "student",
+      "path": "/my/applications/[id]",
+      "title": "Application",
+      "kind": "record",
+      "entity": "TransportApplication",
+      "about": "One application with its status trail, office remarks, linked vouchers and cancel while pending.",
+      "lead": "Status, office remarks and the vouchers sent for this application.",
+      "map": {
+        "sections": [
+          {
+            "id": "summary",
+            "title": "Your application",
+            "intent": "See the application's number, route, stops, term and current status, and cancel it while pending.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "route.name",
+                "academicYear",
+                "semester",
+                "pickupStop.stopName",
+                "dropoffStop.stopName",
+                "remarks",
+                "adminRemarks"
+              ]
+            },
+            "actions": [
+              "cancelApplication"
+            ],
+            "links": [
+              "student-applications",
+              "student-route"
+            ]
+          },
+          {
+            "id": "status-trail",
+            "title": "Status trail",
+            "intent": "Follow when the application was submitted, reviewed, approved, rejected or cancelled.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "underReviewAt",
+                "approvedAt",
+                "rejectedAt",
+                "cancelledAt",
+                "stateNote"
+              ]
+            },
+            "uses": [
+              "activityLog"
+            ]
+          },
+          {
+            "id": "vouchers",
+            "title": "Fee vouchers",
+            "intent": "See vouchers paid against this application and upload another.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "reference",
+                "amount",
+                "bankName",
+                "paidDate",
+                "rejectionReason"
+              ],
+              "filter": "vouchers linked to this application, newest first"
+            },
+            "links": [
+              "student-voucher-new",
+              "student-vouchers"
+            ]
+          },
+          {
+            "id": "next-card",
+            "title": "Bus card",
+            "intent": "Once approved and voucher verified, go to your bus card.",
+            "links": [
+              "student-card"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-vouchers",
+      "surface": "student",
+      "path": "/my/vouchers",
+      "title": "My fee vouchers",
+      "kind": "list",
+      "entity": "FeeVoucher",
+      "about": "Own vouchers with number, amount, bank, status and rejection reason; upload a new one.",
+      "lead": "Paid challans you uploaded and whether the office verified them.",
+      "empty": "No vouchers uploaded. Upload your paid challan after applying.",
+      "map": {
+        "sections": [
+          {
+            "id": "my-vouchers",
+            "title": "My fee vouchers",
+            "intent": "Check each voucher's status and any rejection reason, and upload a new one.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "reference",
+                "application.reference",
+                "amount",
+                "bankName",
+                "paidDate",
+                "verifiedAt",
+                "rejectedAt",
+                "rejectionReason"
+              ],
+              "filter": "own vouchers, newest first"
+            },
+            "links": [
+              "student-voucher-new",
+              "student-application"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-voucher-new",
+      "surface": "student",
+      "path": "/my/vouchers/new",
+      "title": "Upload a voucher",
+      "kind": "form",
+      "entity": "FeeVoucher",
+      "about": "Upload the paid challan file against an application with amount, bank, transaction reference and paid date.",
+      "lead": "PDF, JPG or PNG, up to 5 MB.",
+      "map": {
+        "sections": [
+          {
+            "id": "which-application",
+            "title": "Application",
+            "intent": "Choose the application this payment is for.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "application"
+              ],
+              "filter": "own open applications"
+            }
+          },
+          {
+            "id": "challan-file",
+            "title": "Paid challan",
+            "intent": "Upload the paid challan (PDF, JPG or PNG, up to 5 MB).",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "file"
+              ]
+            },
+            "uses": [
+              "upload"
+            ]
+          },
+          {
+            "id": "payment-details",
+            "title": "Payment details",
+            "intent": "Enter bank, transaction reference and paid date, then submit.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "bankName",
+                "transactionRef",
+                "paidDate"
+              ]
+            },
+            "links": [
+              "student-vouchers"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-card",
+      "surface": "student",
+      "path": "/my/card",
+      "title": "My bus card",
+      "kind": "record",
+      "entity": "BusCard",
+      "about": "Digital bus card with student, route, bus, validity and status, a QR code holding only the opaque card id (qrCode element), and download as PDF or print (document element).",
+      "lead": "Show this at the bus door.",
+      "custom": true,
+      "components": [
+        "qrGenerate",
+        "printable"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "card",
+            "title": "Your bus card",
+            "intent": "Digital card with student, route, bus, validity and status, with a QR code of the opaque card id.",
+            "shows": {
+              "entity": "BusCard",
+              "fields": [
+                "reference",
+                "student.firstName",
+                "student.lastName",
+                "student.studentId",
+                "route.name",
+                "bus.busNumber",
+                "validFrom",
+                "validUntil",
+                "suspensionReason",
+                "revocationReason"
+              ],
+              "filter": "this student's card"
+            },
+            "uses": [
+              "qrCode",
+              "document"
+            ]
+          },
+          {
+            "id": "download",
+            "title": "Download or print",
+            "intent": "Save the card as PDF or print it.",
+            "uses": [
+              "document"
+            ]
+          },
+          {
+            "id": "no-card",
+            "title": "No card yet",
+            "intent": "When no card exists, explain the next step and lead to applications.",
+            "links": [
+              "student-applications"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-track",
+      "surface": "student",
+      "path": "/my/track",
+      "title": "Track my bus",
+      "kind": "dashboard",
+      "entity": "LiveBusLocation",
+      "about": "Live map of the student's assigned bus: moving marker, speed, device online state, a warning when the last fix is stale (map element).",
+      "custom": true,
+      "components": [
+        "liveTracking"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "live-map",
+            "title": "Where your bus is",
+            "intent": "Live map with moving marker of the assigned bus, refreshing continuously.",
+            "shows": {
+              "entity": "LiveBusLocation",
+              "fields": [
+                "position",
+                "speed",
+                "recordedAt"
+              ],
+              "filter": "latest fix for this student's assigned bus"
+            },
+            "uses": [
+              "map"
+            ]
+          },
+          {
+            "id": "device-state",
+            "title": "Device status",
+            "intent": "Show device online state and warn when the last fix is stale.",
+            "shows": {
+              "entity": "IoTDevice",
+              "fields": [
+                "isOnline",
+                "lastPingAt"
+              ],
+              "filter": "device on this student's bus"
+            }
+          },
+          {
+            "id": "bus-info",
+            "title": "Your bus",
+            "intent": "Which bus and route is being tracked.",
+            "shows": {
+              "entity": "BusCard",
+              "fields": [
+                "bus.busNumber",
+                "route.name",
+                "reference"
+              ],
+              "filter": "this student's active card"
+            },
+            "links": [
+              "student-card"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-contacts",
+      "surface": "student",
+      "path": "/my/contacts",
+      "title": "Emergency contacts",
+      "kind": "list",
+      "entity": "EmergencyContact",
+      "about": "Own contacts with name, relation, phones and active flag; add, edit and deactivate.",
+      "lead": "People we call if something happens to you.",
+      "empty": "No contacts yet. Add at least one person we can call.",
+      "map": {
+        "sections": [
+          {
+            "id": "my-contacts",
+            "title": "Emergency contacts",
+            "intent": "See who the office can call for you; add, edit or deactivate a contact.",
+            "shows": {
+              "entity": "EmergencyContact",
+              "fields": [
+                "name",
+                "relationship",
+                "phone",
+                "altPhone",
+                "isActive"
+              ],
+              "filter": "own contacts, active first"
+            },
+            "links": [
+              "student-contact-new",
+              "student-contact-edit"
+            ]
+          },
+          {
+            "id": "no-contacts",
+            "title": "No contacts yet",
+            "intent": "When empty, prompt to add a first emergency contact.",
+            "links": [
+              "student-contact-new"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-contact-new",
+      "surface": "student",
+      "path": "/my/contacts/new",
+      "title": "Add a contact",
+      "kind": "form",
+      "entity": "EmergencyContact",
+      "about": "Form for name, relation, phone and alternate phone.",
+      "lead": "Someone reachable on the phone.",
+      "map": {
+        "sections": [
+          {
+            "id": "contact-details",
+            "title": "Who should we call?",
+            "intent": "Student enters the emergency contact's name, relationship and phone numbers, then saves.",
+            "shows": {
+              "entity": "EmergencyContact",
+              "fields": [
+                "name",
+                "relationship",
+                "phone",
+                "altPhone"
+              ]
+            },
+            "links": [
+              "student-contacts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-contact-edit",
+      "surface": "student",
+      "path": "/my/contacts/[id]/edit",
+      "title": "Edit contact",
+      "kind": "form",
+      "entity": "EmergencyContact",
+      "about": "Edit a contact, including the active flag.",
+      "lead": "Change details or mark inactive.",
+      "map": {
+        "sections": [
+          {
+            "id": "contact-details",
+            "title": "Contact details",
+            "intent": "Student corrects the contact's name, relationship and phone numbers.",
+            "shows": {
+              "entity": "EmergencyContact",
+              "fields": [
+                "name",
+                "relationship",
+                "phone",
+                "altPhone"
+              ],
+              "filter": "the contact being edited, own only"
+            },
+            "links": [
+              "student-contacts"
+            ]
+          },
+          {
+            "id": "contact-status",
+            "title": "Active contact",
+            "intent": "Student switches the contact on or off; inactive contacts are kept but not used.",
+            "shows": {
+              "entity": "EmergencyContact",
+              "fields": [
+                "isActive"
+              ],
+              "filter": "the contact being edited"
+            },
+            "links": [
+              "student-contacts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-complaints",
+      "surface": "student",
+      "path": "/my/complaints",
+      "title": "My complaints",
+      "kind": "list",
+      "entity": "Complaint",
+      "about": "Own complaints with number, subject and status; file a new one.",
+      "lead": "What you reported and how it was settled.",
+      "empty": "No complaints filed. Use New complaint if something is wrong.",
+      "map": {
+        "sections": [
+          {
+            "id": "my-complaints",
+            "title": "My complaints",
+            "intent": "Student sees all their own complaints with progress and opens one, or files a new one.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "reference",
+                "subject",
+                "inProgressAt",
+                "resolvedAt",
+                "closedAt"
+              ],
+              "filter": "own complaints, newest first, filterable by state"
+            },
+            "links": [
+              "student-complaint",
+              "student-complaint-new"
+            ]
+          },
+          {
+            "id": "no-complaints",
+            "title": "Nothing filed yet",
+            "intent": "Empty state: tells the student they have no complaints and offers to file one.",
+            "links": [
+              "student-complaint-new"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-complaint-new",
+      "surface": "student",
+      "path": "/my/complaints/new",
+      "title": "File a complaint",
+      "kind": "form",
+      "entity": "Complaint",
+      "about": "Form for subject, description and an optional attachment.",
+      "lead": "Tell the transport office what went wrong.",
+      "map": {
+        "sections": [
+          {
+            "id": "complaint-details",
+            "title": "What went wrong?",
+            "intent": "Student writes a subject and description of the problem.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "subject",
+                "description"
+              ]
+            }
+          },
+          {
+            "id": "complaint-attachment",
+            "title": "Add evidence (optional)",
+            "intent": "Student optionally attaches a photo or file, then submits the complaint.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "attachment"
+              ]
+            },
+            "links": [
+              "student-complaints"
+            ],
+            "uses": [
+              "upload"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-complaint",
+      "surface": "student",
+      "path": "/my/complaints/[id]",
+      "title": "Complaint",
+      "kind": "record",
+      "entity": "Complaint",
+      "about": "One complaint with description, attachment, status and resolution note.",
+      "lead": "Status and the office's resolution note.",
+      "map": {
+        "sections": [
+          {
+            "id": "complaint-summary",
+            "title": "Your complaint",
+            "intent": "Student reads the subject and description of the complaint.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "reference",
+                "subject",
+                "description"
+              ],
+              "filter": "this complaint, own only"
+            },
+            "links": [
+              "student-complaints"
+            ]
+          },
+          {
+            "id": "complaint-attachment",
+            "title": "Attachment",
+            "intent": "Student views the file they attached, if any.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "attachment"
+              ]
+            },
+            "uses": [
+              "attachments"
+            ]
+          },
+          {
+            "id": "complaint-resolution",
+            "title": "Office response",
+            "intent": "Student follows progress and reads the resolution note once the office has resolved the complaint.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "inProgressAt",
+                "resolvedAt",
+                "closedAt",
+                "resolutionNote"
+              ]
+            },
+            "uses": [
+              "activityLog"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-profile",
+      "surface": "student",
+      "path": "/my/profile",
+      "title": "My profile",
+      "kind": "record",
+      "entity": "Student",
+      "about": "Own student profile with approval status, academic details, emergency contacts; ID fields read-only.",
+      "lead": "Your personal and academic details.",
+      "map": {
+        "sections": [
+          {
+            "id": "profile-summary",
+            "title": "My profile",
+            "intent": "See my name, student ID and whether staff have approved my ID, with a way to edit the details I may change.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "profilePhoto",
+                "studentId",
+                "firstName",
+                "lastName",
+                "email",
+                "approvedAt",
+                "deactivatedAt"
+              ],
+              "filter": "the signed-in student's own record"
+            },
+            "links": [
+              "student-profile-edit"
+            ],
+            "uses": [
+              "avatar",
+              "status"
+            ]
+          },
+          {
+            "id": "academic-details",
+            "title": "Academic and personal details",
+            "intent": "Read department, programme, semester and session (read-only) alongside contact and personal details.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "department",
+                "program",
+                "semester",
+                "sessionYear",
+                "fatherName",
+                "dateOfBirth",
+                "gender",
+                "phone",
+                "cnic",
+                "address"
+              ],
+              "filter": "the signed-in student's own record"
+            },
+            "uses": [
+              "keyValue"
+            ]
+          },
+          {
+            "id": "emergency-contacts",
+            "title": "Emergency contacts",
+            "intent": "Check who is listed as an emergency contact and go to manage them.",
+            "shows": {
+              "entity": "EmergencyContact",
+              "fields": [
+                "name",
+                "relationship",
+                "phone",
+                "altPhone",
+                "isActive"
+              ],
+              "filter": "this student's contacts, active first"
+            },
+            "links": [
+              "student-contacts",
+              "student-contact-new"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-profile-edit",
+      "surface": "student",
+      "path": "/my/profile/edit",
+      "title": "Edit my details",
+      "kind": "form",
+      "entity": "Student",
+      "about": "Edit phone, address, father's name, date of birth and photo.",
+      "lead": "Keep your contact details current.",
+      "map": {
+        "sections": [
+          {
+            "id": "photo",
+            "title": "Profile photo",
+            "intent": "Change my profile photo.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "profilePhoto"
+              ],
+              "filter": "the signed-in student's own record"
+            },
+            "uses": [
+              "fileInput"
+            ]
+          },
+          {
+            "id": "personal-details",
+            "title": "Your details",
+            "intent": "Update phone, address, father's name and date of birth, then save or cancel back to the profile.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "phone",
+                "fatherName",
+                "dateOfBirth",
+                "address"
+              ],
+              "filter": "the signed-in student's own record"
+            },
+            "links": [
+              "student-profile"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-notifications",
+      "surface": "student",
+      "path": "/my/notifications",
+      "title": "Notifications",
+      "kind": "inbox",
+      "about": "Notifications with read/unread and mark all read (notificationCenter element).",
+      "custom": true,
+      "components": [
+        "notificationCenter"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "notification-inbox",
+            "title": "Your notifications",
+            "intent": "Read notifications about applications, vouchers, cards and complaints, see which are unread, and mark them all read.",
+            "actions": [],
+            "links": [
+              "student-home"
+            ],
+            "uses": [
+              "notificationCenter"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "student-settings",
+      "surface": "student",
+      "path": "/my/settings",
+      "title": "Account settings",
+      "kind": "settings",
+      "about": "accountSettings (password, email, closing the account) and sessions.",
+      "lead": "Password, email and sessions.",
+      "map": {
+        "sections": [
+          {
+            "id": "account",
+            "title": "Account",
+            "intent": "Change my name, email and password, or close my account.",
+            "uses": [
+              "accountSettings"
+            ]
+          },
+          {
+            "id": "devices",
+            "title": "Signed-in devices",
+            "intent": "See where I'm signed in and sign out other devices.",
+            "uses": [
+              "sessions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-home",
+      "surface": "office",
+      "path": "/office",
+      "title": "Needs your attention",
+      "kind": "dashboard",
+      "about": "Queue of what needs action: students awaiting approval, applications to review, vouchers to check, approved applications waiting for a card, licences and insurance expiring, stale GPS devices; figures plus a line chart of applications and registrations over time.",
+      "custom": true,
+      "components": [
+        "lineChart"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "needs-action",
+            "title": "Needs action now",
+            "intent": "Work the queue: approve students, start reviews, check vouchers and issue cards for approved applications.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "student.firstName",
+                "student.lastName",
+                "route.name",
+                "academicYear",
+                "semester",
+                "underReviewAt"
+              ],
+              "filter": "applications pending or under review, plus approved ones with no card yet, oldest first"
+            },
+            "actions": [
+              "startReview",
+              "approveApplication",
+              "issueCard"
+            ],
+            "links": [
+              "office-applications",
+              "office-application",
+              "office-card-issue"
+            ]
+          },
+          {
+            "id": "students-awaiting",
+            "title": "Students awaiting approval",
+            "intent": "Approve new student IDs so they can apply.",
+            "shows": {
+              "entity": "Student",
+              "fields": [
+                "studentId",
+                "firstName",
+                "lastName",
+                "department",
+                "program",
+                "semester"
+              ],
+              "filter": "students in AWAITING_APPROVAL, oldest first"
+            },
+            "actions": [
+              "approveStudent"
+            ],
+            "links": [
+              "office-students",
+              "office-student"
+            ]
+          },
+          {
+            "id": "vouchers-to-check",
+            "title": "Vouchers to check",
+            "intent": "Open uploaded vouchers waiting for verification.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "reference",
+                "student.firstName",
+                "student.lastName",
+                "amount",
+                "bankName",
+                "paidDate"
+              ],
+              "filter": "vouchers uploaded or under review, oldest first"
+            },
+            "actions": [
+              "verifyVoucher"
+            ],
+            "links": [
+              "office-vouchers",
+              "office-voucher"
+            ]
+          },
+          {
+            "id": "expiring-and-stale",
+            "title": "Expiring and offline",
+            "intent": "Spot licences and bus insurance expiring soon and GPS devices gone stale.",
+            "shows": {
+              "entity": "Driver",
+              "fields": [
+                "firstName",
+                "lastName",
+                "licenseExpiry",
+                "phone"
+              ],
+              "filter": "licences expiring within 30 days, soonest first"
+            },
+            "links": [
+              "office-drivers",
+              "office-buses",
+              "office-devices"
+            ]
+          },
+          {
+            "id": "stale-devices",
+            "title": "GPS devices offline",
+            "intent": "See devices with no message for 2 minutes and follow up.",
+            "shows": {
+              "entity": "IoTDevice",
+              "fields": [
+                "deviceUID",
+                "bus.busNumber",
+                "isOnline",
+                "lastPingAt"
+              ],
+              "filter": "devices that are offline, longest silent first"
+            },
+            "links": [
+              "office-devices",
+              "office-fleet-map"
+            ]
+          },
+          {
+            "id": "overview",
+            "title": "Applications and registrations over time",
+            "intent": "See the trend in applications and new student registrations, with key counts.",
+            "links": [
+              "office-reports"
+            ],
+            "uses": [
+              "figures",
+              "chart"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-students",
+      "surface": "office",
+      "path": "/office/students",
+      "title": "Students",
+      "kind": "list",
+      "entity": "Student",
+      "about": "Search by ID or name, filter by state and department; approve or deactivate.",
+      "lead": "Every registered student and whether their ID is approved.",
+      "empty": "No students have registered yet."
+    },
+    {
+      "id": "office-student",
+      "surface": "office",
+      "path": "/office/students/[id]",
+      "title": "Student",
+      "kind": "record",
+      "entity": "Student",
+      "about": "One student with approve, deactivate and reactivate moves, applications, vouchers, emergency contacts and complaints.",
+      "lead": "Profile, applications, vouchers and contacts."
+    },
+    {
+      "id": "office-student-edit",
+      "surface": "office",
+      "path": "/office/students/[id]/edit",
+      "title": "Edit student",
+      "kind": "form",
+      "entity": "Student",
+      "about": "Edit a student's profile fields.",
+      "lead": "Correct a student's details."
+    },
+    {
+      "id": "office-applications",
+      "surface": "office",
+      "path": "/office/applications",
+      "title": "Applications",
+      "kind": "list",
+      "entity": "TransportApplication",
+      "about": "Board (board element) of applications in columns by status; open one to start review, approve or reject with remarks.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "application-board",
+            "title": "Applications by status",
+            "intent": "See applications in columns Pending, Under review, Approved, Rejected and Cancelled; move them along or open one.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "student.firstName",
+                "student.lastName",
+                "route.name",
+                "semester",
+                "academicYear"
+              ],
+              "filter": "all applications grouped by status, newest first"
+            },
+            "actions": [
+              "startReview",
+              "approveApplication",
+              "rejectApplication"
+            ],
+            "links": [
+              "office-application",
+              "office-card-issue"
+            ],
+            "uses": [
+              "board",
+              "rowActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-application",
+      "surface": "office",
+      "path": "/office/applications/[id]",
+      "title": "Application",
+      "kind": "record",
+      "entity": "TransportApplication",
+      "about": "One application with student, route, stops, vouchers, status moves and an Issue bus card link when approved.",
+      "lead": "Review the student, voucher and route, then decide."
+    },
+    {
+      "id": "office-card-issue",
+      "surface": "office",
+      "path": "/office/applications/[id]/issue",
+      "title": "Issue bus card",
+      "kind": "form",
+      "entity": "TransportApplication",
+      "about": "Runs the Issue bus card action: choose an active bus and a valid-until date.",
+      "lead": "For an approved application with a verified voucher.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "application-summary",
+            "title": "Application being issued",
+            "intent": "Confirm the approved application and its voucher status before issuing.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "student.studentId",
+                "student.firstName",
+                "student.lastName",
+                "route.name",
+                "pickupStop.stopName",
+                "dropoffStop.stopName"
+              ],
+              "filter": "this application"
+            },
+            "links": [
+              "office-application"
+            ]
+          },
+          {
+            "id": "issue-form",
+            "title": "Issue bus card",
+            "intent": "Choose an active bus with free seats and a valid-until date, then issue the card.",
+            "shows": {
+              "entity": "BusCard",
+              "fields": [
+                "bus",
+                "validUntil"
+              ],
+              "filter": "form for this application"
+            },
+            "actions": [
+              "issueCard"
+            ],
+            "links": [
+              "office-cards",
+              "office-application"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-vouchers",
+      "surface": "office",
+      "path": "/office/vouchers",
+      "title": "Fee vouchers",
+      "kind": "list",
+      "entity": "FeeVoucher",
+      "about": "Vouchers with student, amount, bank and status, beside an in-app PDF preview of the chosen file (pdfViewer element); verify or reject with a reason.",
+      "lead": "Paid challans waiting to be checked.",
+      "empty": "No vouchers waiting.",
+      "custom": true,
+      "components": [
+        "pdfViewer"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "voucher-list",
+            "title": "Fee vouchers",
+            "intent": "Browse vouchers by status and pick one to check.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "reference",
+                "student.firstName",
+                "student.lastName",
+                "amount",
+                "bankName",
+                "paidDate",
+                "rejectionReason"
+              ],
+              "filter": "vouchers, uploaded and under review first, filterable by status"
+            },
+            "links": [
+              "office-voucher"
+            ]
+          },
+          {
+            "id": "voucher-preview",
+            "title": "Voucher file",
+            "intent": "Read the chosen voucher's file in the page and verify or reject it with a reason.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "file",
+                "transactionRef",
+                "amount",
+                "bankName",
+                "paidDate",
+                "application.reference"
+              ],
+              "filter": "the selected voucher"
+            },
+            "actions": [
+              "reviewVoucher",
+              "verifyVoucher",
+              "rejectVoucher"
+            ],
+            "links": [
+              "office-voucher",
+              "office-application"
+            ],
+            "uses": [
+              "pdfViewer",
+              "splitView"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-voucher",
+      "surface": "office",
+      "path": "/office/vouchers/[id]",
+      "title": "Voucher",
+      "kind": "record",
+      "entity": "FeeVoucher",
+      "about": "One voucher with details, application and status moves.",
+      "lead": "Check the file against the amount paid."
+    },
+    {
+      "id": "office-cards",
+      "surface": "office",
+      "path": "/office/cards",
+      "title": "Bus cards",
+      "kind": "list",
+      "entity": "BusCard",
+      "about": "Cards with number, student, bus, route, validity and state; filter by state.",
+      "lead": "Every issued card and its standing.",
+      "empty": "No cards issued yet. Issue one from an approved application."
+    },
+    {
+      "id": "office-card",
+      "surface": "office",
+      "path": "/office/cards/[id]",
+      "title": "Bus card",
+      "kind": "record",
+      "entity": "BusCard",
+      "about": "One card with validity and the suspend, reactivate and revoke moves with reasons.",
+      "lead": "Suspend, reactivate or revoke this card."
+    },
+    {
+      "id": "office-buses",
+      "surface": "office",
+      "path": "/office/buses",
+      "title": "Buses",
+      "kind": "list",
+      "entity": "Bus",
+      "about": "Buses with plate, seats used against capacity, insurance expiry, last service and state.",
+      "lead": "The fleet, seats used and service dates.",
+      "empty": "No buses yet. Add the first one."
+    },
+    {
+      "id": "office-bus",
+      "surface": "office",
+      "path": "/office/buses/[id]",
+      "title": "Bus",
+      "kind": "record",
+      "entity": "Bus",
+      "about": "One bus with moves (maintenance, back in service, take out of use, retire), driver and route assignments, maintenance and cards.",
+      "lead": "Drivers, routes, maintenance and cards for this bus."
+    },
+    {
+      "id": "office-bus-form",
+      "surface": "office",
+      "path": "/office/buses/new",
+      "title": "Add a bus",
+      "kind": "form",
+      "entity": "Bus",
+      "about": "Create or edit a bus: number, plate, make, model, year, seats, insurance and notes.",
+      "lead": "Register a bus in the fleet."
+    },
+    {
+      "id": "office-drivers",
+      "surface": "office",
+      "path": "/office/drivers",
+      "title": "Drivers",
+      "kind": "list",
+      "entity": "Driver",
+      "about": "Drivers with employee ID, phone, licence expiry highlighted when near, and availability.",
+      "lead": "Drivers with licence expiry and availability.",
+      "empty": "No drivers yet. Add one, then invite them to sign in."
+    },
+    {
+      "id": "office-driver",
+      "surface": "office",
+      "path": "/office/drivers/[id]",
+      "title": "Driver",
+      "kind": "record",
+      "entity": "Driver",
+      "about": "One driver with licence, bus assignments and trips.",
+      "lead": "Licence, buses driven and recent trips."
+    },
+    {
+      "id": "office-driver-form",
+      "surface": "office",
+      "path": "/office/drivers/new",
+      "title": "Add a driver",
+      "kind": "form",
+      "entity": "Driver",
+      "about": "Create or edit a driver profile.",
+      "lead": "Record the driver and their licence."
+    },
+    {
+      "id": "office-routes",
+      "surface": "office",
+      "path": "/office/routes",
+      "title": "Routes",
+      "kind": "list",
+      "entity": "Route",
+      "about": "Routes with code, start and end, journey time, fare and state.",
+      "lead": "Routes with fares and status.",
+      "empty": "No routes yet. Add the first route."
+    },
+    {
+      "id": "office-route",
+      "surface": "office",
+      "path": "/office/routes/[id]",
+      "title": "Route",
+      "kind": "record",
+      "entity": "Route",
+      "about": "One route with suspend, close, reopen and retire moves, stops, schedules and applications.",
+      "lead": "Stops, schedule and buses on this route."
+    },
+    {
+      "id": "office-route-form",
+      "surface": "office",
+      "path": "/office/routes/new",
+      "title": "Add a route",
+      "kind": "form",
+      "entity": "Route",
+      "about": "Create or edit a route.",
+      "lead": "Define a route and its fare."
+    },
+    {
+      "id": "office-route-stops",
+      "surface": "office",
+      "path": "/office/routes/stops",
+      "title": "Route stops",
+      "kind": "list",
+      "entity": "RouteStop",
+      "about": "Stops by route with order and landmark beside a map (map element); click the map to place a stop.",
+      "lead": "Stops in order, placed on a map.",
+      "empty": "No stops yet. Place the first one on the map.",
+      "custom": true,
+      "components": [
+        "mapPins"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "route-filter",
+            "title": "Route",
+            "intent": "Pick which route's stops to work on.",
+            "shows": {
+              "entity": "Route",
+              "fields": [
+                "routeCode",
+                "name",
+                "startPoint",
+                "endPoint"
+              ],
+              "filter": "routes that are not retired, by code"
+            },
+            "uses": [
+              "combobox"
+            ]
+          },
+          {
+            "id": "stops-list",
+            "title": "Stops in order",
+            "intent": "Read the chosen route's stops in running order and open one to edit.",
+            "shows": {
+              "entity": "RouteStop",
+              "fields": [
+                "stopOrder",
+                "stopName",
+                "landmark",
+                "estimatedETA"
+              ],
+              "filter": "stops of the chosen route, by stop order"
+            },
+            "links": [
+              "office-route-stop-form"
+            ]
+          },
+          {
+            "id": "stops-map",
+            "title": "Stops on the map",
+            "intent": "See the stops as pins on the map and click an empty spot to place a new stop, which opens the stop form with that location.",
+            "shows": {
+              "entity": "RouteStop",
+              "fields": [
+                "stopName",
+                "stopOrder",
+                "location"
+              ],
+              "filter": "stops of the chosen route"
+            },
+            "links": [
+              "office-route-stop-form"
+            ],
+            "uses": [
+              "map"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-route-stop-form",
+      "surface": "office",
+      "path": "/office/routes/stops/new",
+      "title": "Add a stop",
+      "kind": "form",
+      "entity": "RouteStop",
+      "about": "Create or edit a stop: route, name, order, landmark, location, minutes from start.",
+      "lead": "Name the stop and set its order."
+    },
+    {
+      "id": "office-schedules",
+      "surface": "office",
+      "path": "/office/schedules",
+      "title": "Schedules",
+      "kind": "list",
+      "entity": "RouteSchedule",
+      "about": "Schedules by route and day with departure, arrival and active flag.",
+      "lead": "Weekly departure and arrival times.",
+      "empty": "No schedules yet. Add departure times for a route."
+    },
+    {
+      "id": "office-schedule-form",
+      "surface": "office",
+      "path": "/office/schedules/new",
+      "title": "Add a schedule",
+      "kind": "form",
+      "entity": "RouteSchedule",
+      "about": "Create or edit a route schedule.",
+      "lead": "Set a day and times for a route."
+    },
+    {
+      "id": "office-assignments",
+      "surface": "office",
+      "path": "/office/assignments",
+      "title": "Driver assignments",
+      "kind": "list",
+      "entity": "BusDriverAssignment",
+      "about": "Driver to bus assignments with start and end, current first.",
+      "lead": "Which driver drives which bus, with history.",
+      "empty": "No driver assignments yet."
+    },
+    {
+      "id": "office-assignment-new",
+      "surface": "office",
+      "path": "/office/assignments/new",
+      "title": "Assign a driver",
+      "kind": "form",
+      "entity": "BusDriverAssignment",
+      "about": "Create a driver assignment.",
+      "lead": "Pick a bus and a driver."
+    },
+    {
+      "id": "office-route-assignments",
+      "surface": "office",
+      "path": "/office/route-assignments",
+      "title": "Route assignments",
+      "kind": "list",
+      "entity": "BusRouteAssignment",
+      "about": "Bus to route assignments with start and end.",
+      "lead": "Which bus runs which route, with history.",
+      "empty": "No buses on routes yet."
+    },
+    {
+      "id": "office-route-assignment-new",
+      "surface": "office",
+      "path": "/office/route-assignments/new",
+      "title": "Put a bus on a route",
+      "kind": "form",
+      "entity": "BusRouteAssignment",
+      "about": "Create a route assignment.",
+      "lead": "Pick a bus and a route."
+    },
+    {
+      "id": "office-trips",
+      "surface": "office",
+      "path": "/office/trips",
+      "title": "Trips",
+      "kind": "list",
+      "entity": "Trip",
+      "about": "Calendar of trips (calendar element) by day with state; schedule a trip, and start, delay or cancel from it.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "trips-calendar",
+            "title": "Trips by day",
+            "intent": "Browse trips in a month and pick a day to see its trips with their state.",
+            "shows": {
+              "entity": "Trip",
+              "fields": [
+                "scheduledStart",
+                "route.name",
+                "bus.busNumber"
+              ],
+              "filter": "trips in the visible month"
+            },
+            "links": [
+              "office-trip-form"
+            ],
+            "uses": [
+              "calendar"
+            ]
+          },
+          {
+            "id": "day-trips",
+            "title": "Trips on the chosen day",
+            "intent": "Read the day's trips by start time and start, delay or cancel them.",
+            "shows": {
+              "entity": "Trip",
+              "fields": [
+                "reference",
+                "scheduledStart",
+                "route.name",
+                "bus.busNumber",
+                "driver.firstName",
+                "driver.lastName",
+                "delayMinutes"
+              ],
+              "filter": "trips on the chosen day, by scheduled start"
+            },
+            "actions": [
+              "tripFlow.startTrip",
+              "tripFlow.markDelayed",
+              "tripFlow.cancelTrip"
+            ],
+            "links": [
+              "office-trip",
+              "office-trip-form"
+            ],
+            "uses": [
+              "rowActions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-trip",
+      "surface": "office",
+      "path": "/office/trips/[id]",
+      "title": "Trip",
+      "kind": "record",
+      "entity": "Trip",
+      "about": "One trip with start, delay, end and cancel moves, planned against actual times, issues and a link to the GPS replay.",
+      "lead": "Times, delay and driver of this run."
+    },
+    {
+      "id": "office-trip-form",
+      "surface": "office",
+      "path": "/office/trips/new",
+      "title": "Schedule a trip",
+      "kind": "form",
+      "entity": "Trip",
+      "about": "Create or edit a trip: bus, route, driver, scheduled start and end.",
+      "lead": "A bus cannot be on two trips at once."
+    },
+    {
+      "id": "office-trip-replay",
+      "surface": "office",
+      "path": "/office/trips/[id]/replay",
+      "title": "Trip replay",
+      "kind": "content",
+      "entity": "GpsLog",
+      "about": "Replay the GPS path of one trip on a map (map element) with speed and time of each fix.",
+      "custom": true,
+      "components": [
+        "mapRoute"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "trip-summary",
+            "title": "Trip",
+            "intent": "Confirm which trip is being replayed.",
+            "shows": {
+              "entity": "Trip",
+              "fields": [
+                "reference",
+                "route.name",
+                "bus.busNumber",
+                "driver.firstName",
+                "actualStart",
+                "actualEnd"
+              ],
+              "filter": "this trip"
+            },
+            "links": [
+              "office-trip"
+            ]
+          },
+          {
+            "id": "replay-map",
+            "title": "Path driven",
+            "intent": "Watch the bus path on the map and step through the fixes.",
+            "shows": {
+              "entity": "GpsLog",
+              "fields": [
+                "position",
+                "speed",
+                "recordedAt"
+              ],
+              "filter": "fixes of this trip, by time"
+            },
+            "uses": [
+              "map"
+            ]
+          },
+          {
+            "id": "fix-list",
+            "title": "Fixes",
+            "intent": "Read each fix with its speed and time.",
+            "shows": {
+              "entity": "GpsLog",
+              "fields": [
+                "recordedAt",
+                "speed",
+                "position"
+              ],
+              "filter": "fixes of this trip, by time"
+            },
+            "links": [
+              "office-gps-log"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-devices",
+      "surface": "office",
+      "path": "/office/devices",
+      "title": "GPS devices",
+      "kind": "list",
+      "entity": "IoTDevice",
+      "about": "Devices with bus, UID, simulated flag, online state and last message time.",
+      "lead": "Trackers with online state and last message.",
+      "empty": "No GPS devices installed yet."
+    },
+    {
+      "id": "office-device-form",
+      "surface": "office",
+      "path": "/office/devices/new",
+      "title": "Add a GPS device",
+      "kind": "form",
+      "entity": "IoTDevice",
+      "about": "Create or edit a device: bus, UID, SIM, firmware, simulated flag.",
+      "lead": "Link a tracker to a bus."
+    },
+    {
+      "id": "office-fleet-map",
+      "surface": "office",
+      "path": "/office/fleet-map",
+      "title": "Live fleet map",
+      "kind": "dashboard",
+      "entity": "LiveBusLocation",
+      "about": "Every active bus as a pin on one map (map element), filterable by route, with speed and last fix time.",
+      "custom": true,
+      "components": [
+        "mapPins"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "fleet-figures",
+            "title": "Fleet right now",
+            "intent": "See how many buses are reporting and how many devices are offline.",
+            "shows": {
+              "entity": "IoTDevice",
+              "fields": [
+                "isOnline",
+                "lastPingAt"
+              ],
+              "filter": "devices on active buses"
+            },
+            "uses": [
+              "figures"
+            ]
+          },
+          {
+            "id": "fleet-map",
+            "title": "Active buses",
+            "intent": "See every active bus as a pin, narrowed by route.",
+            "shows": {
+              "entity": "LiveBusLocation",
+              "fields": [
+                "device.bus.busNumber",
+                "position",
+                "speed",
+                "recordedAt"
+              ],
+              "filter": "latest fix per device on active buses, optionally one route"
+            },
+            "uses": [
+              "map",
+              "filters"
+            ]
+          },
+          {
+            "id": "fleet-list",
+            "title": "Latest fixes",
+            "intent": "Read speed and last fix time per bus and spot stale ones.",
+            "shows": {
+              "entity": "LiveBusLocation",
+              "fields": [
+                "device.bus.busNumber",
+                "speed",
+                "recordedAt",
+                "device.isOnline"
+              ],
+              "filter": "latest fix per device, oldest first"
+            },
+            "links": [
+              "office-live-locations",
+              "office-devices"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-live-locations",
+      "surface": "office",
+      "path": "/office/live",
+      "title": "Latest positions",
+      "kind": "list",
+      "entity": "LiveBusLocation",
+      "about": "Table of the latest position, speed and fix time per device.",
+      "lead": "The last fix of every device.",
+      "empty": "No device has reported a position yet."
+    },
+    {
+      "id": "office-gps-logs",
+      "surface": "office",
+      "path": "/office/gps-logs",
+      "title": "GPS history",
+      "kind": "list",
+      "entity": "GpsLog",
+      "about": "Fixes by device and trip with speed and time.",
+      "lead": "Every accepted fix, never overwritten.",
+      "empty": "No fixes recorded yet."
+    },
+    {
+      "id": "office-gps-log",
+      "surface": "office",
+      "path": "/office/gps-logs/[id]",
+      "title": "GPS fix",
+      "kind": "record",
+      "entity": "GpsLog",
+      "about": "One fix with device, trip, position, speed, heading and time.",
+      "lead": "One recorded position."
+    },
+    {
+      "id": "office-announcements",
+      "surface": "office",
+      "path": "/office/announcements",
+      "title": "Announcements",
+      "kind": "list",
+      "entity": "Announcement",
+      "about": "Announcements with audience, active flag, publish and expiry.",
+      "lead": "Notices for everyone or one role.",
+      "empty": "Nothing published. Write the first notice."
+    },
+    {
+      "id": "office-announcement-form",
+      "surface": "office",
+      "path": "/office/announcements/new",
+      "title": "New announcement",
+      "kind": "form",
+      "entity": "Announcement",
+      "about": "Create or edit an announcement.",
+      "lead": "Choose who should see it and when it expires."
+    },
+    {
+      "id": "office-complaints",
+      "surface": "office",
+      "path": "/office/complaints",
+      "title": "Complaints",
+      "kind": "list",
+      "entity": "Complaint",
+      "about": "Complaints with student, subject and status; filter by state.",
+      "lead": "Student complaints to take on and resolve.",
+      "empty": "No complaints. Good news."
+    },
+    {
+      "id": "office-complaint",
+      "surface": "office",
+      "path": "/office/complaints/[id]",
+      "title": "Complaint",
+      "kind": "record",
+      "entity": "Complaint",
+      "about": "One complaint with take, resolve and close moves.",
+      "lead": "Take ownership and resolve with a note."
+    },
+    {
+      "id": "office-issues",
+      "surface": "office",
+      "path": "/office/issues",
+      "title": "Bus issues",
+      "kind": "list",
+      "entity": "BusIssue",
+      "about": "Issues with bus, type, driver and status.",
+      "lead": "Problems reported by drivers.",
+      "empty": "No issues reported."
+    },
+    {
+      "id": "office-issue",
+      "surface": "office",
+      "path": "/office/issues/[id]",
+      "title": "Bus issue",
+      "kind": "record",
+      "entity": "BusIssue",
+      "about": "One issue with a map of its location (map element) and take, resolve and close moves.",
+      "lead": "Where it happened and what to do.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "issue-summary",
+            "title": "Issue",
+            "intent": "Read what was reported, by whom, and its current status, and move it forward.",
+            "shows": {
+              "entity": "BusIssue",
+              "fields": [
+                "reference",
+                "issueType",
+                "description",
+                "bus.busNumber",
+                "driver.firstName",
+                "trip.reference",
+                "resolutionNote"
+              ],
+              "filter": "this issue"
+            },
+            "actions": [
+              "busIssueFlow.takeIssue",
+              "busIssueFlow.resolveIssue",
+              "busIssueFlow.closeIssue"
+            ],
+            "links": [
+              "office-trip"
+            ]
+          },
+          {
+            "id": "issue-location",
+            "title": "Where it happened",
+            "intent": "See the reported spot on the map.",
+            "shows": {
+              "entity": "BusIssue",
+              "fields": [
+                "location"
+              ],
+              "filter": "this issue"
+            },
+            "uses": [
+              "map"
+            ]
+          },
+          {
+            "id": "issue-history",
+            "title": "History",
+            "intent": "Follow the issue through its states.",
+            "shows": {
+              "entity": "BusIssue",
+              "fields": [
+                "inProgressAt",
+                "resolvedAt",
+                "closedAt"
+              ],
+              "filter": "this issue"
+            },
+            "uses": [
+              "activityLog"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-maintenance",
+      "surface": "office",
+      "path": "/office/maintenance",
+      "title": "Maintenance",
+      "kind": "list",
+      "entity": "MaintenanceLog",
+      "about": "Maintenance jobs with bus, date, cost and status.",
+      "lead": "Service work scheduled and done.",
+      "empty": "No maintenance scheduled."
+    },
+    {
+      "id": "office-maintenance-job",
+      "surface": "office",
+      "path": "/office/maintenance/[id]",
+      "title": "Maintenance job",
+      "kind": "record",
+      "entity": "MaintenanceLog",
+      "about": "One job with start and complete moves.",
+      "lead": "Start work and complete it with the cost."
+    },
+    {
+      "id": "office-maintenance-form",
+      "surface": "office",
+      "path": "/office/maintenance/new",
+      "title": "Schedule maintenance",
+      "kind": "form",
+      "entity": "MaintenanceLog",
+      "about": "Create or edit a maintenance job.",
+      "lead": "Plan service work for a bus."
+    },
+    {
+      "id": "office-reports",
+      "surface": "office",
+      "path": "/office/reports",
+      "title": "Reports",
+      "kind": "dashboard",
+      "about": "Charts and figures (chart, figures elements): applications and vouchers by status, fee collected, seats used against capacity, maintenance cost per bus, complaints and issues by status.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "headline-figures",
+            "title": "Key numbers",
+            "intent": "Read the headline numbers: fee collected, seats used and open complaints and issues.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "amount",
+                "verifiedAt"
+              ],
+              "filter": "verified vouchers, total fee collected"
+            },
+            "uses": [
+              "figures"
+            ]
+          },
+          {
+            "id": "applications-vouchers",
+            "title": "Applications and vouchers by status",
+            "intent": "See how many applications and fee vouchers sit in each state.",
+            "shows": {
+              "entity": "TransportApplication",
+              "fields": [
+                "reference",
+                "underReviewAt",
+                "approvedAt",
+                "rejectedAt",
+                "cancelledAt"
+              ],
+              "filter": "all applications grouped by state, with vouchers by state beside"
+            },
+            "links": [
+              "office-applications",
+              "office-vouchers"
+            ],
+            "uses": [
+              "chart"
+            ]
+          },
+          {
+            "id": "seats-capacity",
+            "title": "Seats used against capacity",
+            "intent": "Check how full each bus is.",
+            "shows": {
+              "entity": "Bus",
+              "fields": [
+                "busNumber",
+                "seatsUsed",
+                "capacity"
+              ],
+              "filter": "active buses"
+            },
+            "links": [
+              "office-buses"
+            ],
+            "uses": [
+              "meter"
+            ]
+          },
+          {
+            "id": "maintenance-cost",
+            "title": "Maintenance cost per bus",
+            "intent": "Compare what maintenance has cost for each bus.",
+            "shows": {
+              "entity": "MaintenanceLog",
+              "fields": [
+                "bus.busNumber",
+                "cost"
+              ],
+              "filter": "completed jobs, summed per bus"
+            },
+            "links": [
+              "office-maintenance"
+            ],
+            "uses": [
+              "chart"
+            ]
+          },
+          {
+            "id": "complaints-issues",
+            "title": "Complaints and issues by status",
+            "intent": "See how many complaints and bus issues are open, in progress, resolved or closed.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "reference",
+                "inProgressAt",
+                "resolvedAt",
+                "closedAt"
+              ],
+              "filter": "all complaints grouped by state, with bus issues by state beside"
+            },
+            "links": [
+              "office-complaints",
+              "office-issues"
+            ],
+            "uses": [
+              "chart"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-people",
+      "surface": "office",
+      "path": "/office/people",
+      "title": "People",
+      "roles": "ADMIN|TRANSPORT_HEAD",
+      "kind": "settings",
+      "about": "userAdmin: accounts and invitations.",
+      "lead": "Accounts and invitations for staff and drivers.",
+      "components": [
+        "userAdmin"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "accounts",
+            "title": "Accounts and invitations",
+            "intent": "Search staff and user accounts, invite new people and manage their access.",
+            "uses": [
+              "userAdmin"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-notifications",
+      "surface": "office",
+      "path": "/office/notifications",
+      "title": "Notifications",
+      "kind": "inbox",
+      "about": "Notifications with read/unread and mark all read (notificationCenter element).",
+      "custom": true,
+      "components": [
+        "notificationCenter"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "notification-inbox",
+            "title": "Notifications",
+            "intent": "Read the office's notifications, see unread ones first and mark them all read.",
+            "links": [
+              "office-home"
+            ],
+            "uses": [
+              "notificationCenter"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "office-settings",
+      "surface": "office",
+      "path": "/office/settings",
+      "title": "Account settings",
+      "kind": "settings",
+      "about": "accountSettings and sessions.",
+      "lead": "Password, email and sessions.",
+      "map": {
+        "sections": [
+          {
+            "id": "account",
+            "title": "Account",
+            "intent": "Change my name and password.",
+            "uses": [
+              "accountSettings"
+            ]
+          },
+          {
+            "id": "devices",
+            "title": "Signed-in devices",
+            "intent": "See where I'm signed in and sign out other devices.",
+            "uses": [
+              "sessions"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "head-performance",
+      "surface": "office",
+      "path": "/office/performance",
+      "title": "Performance",
+      "roles": "TRANSPORT_HEAD",
+      "kind": "dashboard",
+      "about": "Figures and charts for the Head: on-time rate and delays by route, seat utilisation, fee collected, complaint resolution time.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "head-figures",
+            "title": "Department at a glance",
+            "intent": "Read the on-time rate, seat utilisation, fee collected and average complaint resolution time.",
+            "uses": [
+              "figures"
+            ]
+          },
+          {
+            "id": "ontime-delays",
+            "title": "On-time rate and delays by route",
+            "intent": "Find routes that run late most often.",
+            "shows": {
+              "entity": "Trip",
+              "fields": [
+                "route.name",
+                "delayMinutes",
+                "actualStart",
+                "scheduledStart"
+              ],
+              "filter": "trips this semester grouped by route"
+            },
+            "links": [
+              "office-routes"
+            ],
+            "uses": [
+              "chart"
+            ]
+          },
+          {
+            "id": "seat-utilisation",
+            "title": "Seat utilisation",
+            "intent": "See seats used against capacity across the fleet.",
+            "shows": {
+              "entity": "Bus",
+              "fields": [
+                "busNumber",
+                "seatsUsed",
+                "capacity"
+              ],
+              "filter": "active buses"
+            },
+            "uses": [
+              "meter"
+            ]
+          },
+          {
+            "id": "fee-collected",
+            "title": "Fee collected",
+            "intent": "Follow verified fees over time.",
+            "shows": {
+              "entity": "FeeVoucher",
+              "fields": [
+                "amount",
+                "verifiedAt"
+              ],
+              "filter": "verified vouchers by month"
+            },
+            "uses": [
+              "chart"
+            ]
+          },
+          {
+            "id": "complaint-resolution",
+            "title": "Complaint resolution time",
+            "intent": "See how long complaints take from filing to resolution.",
+            "shows": {
+              "entity": "Complaint",
+              "fields": [
+                "subject",
+                "inProgressAt",
+                "resolvedAt"
+              ],
+              "filter": "resolved complaints"
+            },
+            "links": [
+              "office-complaints"
+            ],
+            "uses": [
+              "chart"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "head-audit-log",
+      "surface": "office",
+      "path": "/office/audit",
+      "title": "Audit log",
+      "roles": "TRANSPORT_HEAD",
+      "kind": "list",
+      "entity": "AuditLog",
+      "about": "Entries filterable by user, action, entity and date.",
+      "lead": "Who did what, and when.",
+      "empty": "Nothing recorded yet."
+    },
+    {
+      "id": "head-audit-entry",
+      "surface": "office",
+      "path": "/office/audit/[id]",
+      "title": "Audit entry",
+      "roles": "TRANSPORT_HEAD",
+      "kind": "record",
+      "entity": "AuditLog",
+      "about": "One entry with the before and after states side by side.",
+      "lead": "The record before and after the change.",
+      "custom": true,
+      "components": [
+        "imageCompare"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "entry-summary",
+            "title": "Audit entry",
+            "intent": "Read who did what to which record.",
+            "shows": {
+              "entity": "AuditLog",
+              "fields": [
+                "actor",
+                "action",
+                "entity"
+              ]
+            },
+            "links": [
+              "head-audit-log"
+            ]
+          },
+          {
+            "id": "before-after",
+            "title": "Before and after",
+            "intent": "Compare the record's state before and after the change side by side.",
+            "shows": {
+              "entity": "AuditLog",
+              "fields": [
+                "beforeState",
+                "afterState"
+              ]
+            },
+            "uses": [
+              "imageCompare"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "head-settings",
+      "surface": "office",
+      "path": "/office/system-settings",
+      "title": "System settings",
+      "roles": "TRANSPORT_HEAD",
+      "kind": "list",
+      "entity": "SystemConfig",
+      "about": "Settings with key, value and description; edit in place.",
+      "lead": "Card validity, voucher size limit, offline threshold.",
+      "empty": "No settings yet. Add the first."
+    },
+    {
+      "id": "head-setting-form",
+      "surface": "office",
+      "path": "/office/system-settings/new",
+      "title": "Add a setting",
+      "roles": "TRANSPORT_HEAD",
+      "kind": "form",
+      "entity": "SystemConfig",
+      "about": "Create or edit a setting.",
+      "lead": "A named value the system reads."
+    },
+    {
+      "id": "driver-home",
+      "surface": "driver",
+      "path": "/driver",
+      "title": "My day",
+      "kind": "dashboard",
+      "about": "Phone-first: assigned bus and route, today's trips with large Start trip, Report delay and End trip buttons, and a licence-expiry warning.",
+      "custom": true,
+      "map": {
+        "sections": [
+          {
+            "id": "licence-warning",
+            "title": "Licence expiry",
+            "intent": "Warn the driver when their licence is close to expiring.",
+            "shows": {
+              "entity": "Driver",
+              "fields": [
+                "licenseNumber",
+                "licenseExpiry"
+              ],
+              "filter": "the signed-in driver, only when expiring soon"
+            }
+          },
+          {
+            "id": "todays-trips",
+            "title": "Today's trips",
+            "intent": "Start, delay or end each of today's trips with large buttons.",
+            "shows": {
+              "entity": "Trip",
+              "fields": [
+                "reference",
+                "route.name",
+                "scheduledStart",
+                "scheduledEnd",
+                "bus.busNumber",
+                "delayMinutes"
+              ],
+              "filter": "this driver's trips today, by scheduled start"
+            },
+            "actions": [
+              "startTrip",
+              "markDelayed",
+              "endTrip"
+            ],
+            "links": [
+              "driver-trip",
+              "driver-trips"
+            ]
+          },
+          {
+            "id": "my-bus-route",
+            "title": "My bus and route",
+            "intent": "See the assigned bus and route, and report a problem.",
+            "shows": {
+              "entity": "BusDriverAssignment",
+              "fields": [
+                "bus.busNumber",
+                "bus.registrationPlate",
+                "bus.capacity"
+              ],
+              "filter": "this driver's current assignment"
+            },
+            "links": [
+              "driver-issue-new",
+              "driver-routes",
+              "driver-announcements"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "driver-trips",
+      "surface": "driver",
+      "path": "/driver/trips",
+      "title": "My trips",
+      "kind": "list",
+      "entity": "Trip",
+      "about": "Own trips with route, scheduled time and state.",
+      "lead": "Upcoming and past runs.",
+      "empty": "No trips assigned yet."
+    },
+    {
+      "id": "driver-trip",
+      "surface": "driver",
+      "path": "/driver/trips/[id]",
+      "title": "Trip",
+      "kind": "record",
+      "entity": "Trip",
+      "about": "One trip with large start, delay and end actions and times.",
+      "lead": "Start, delay or end this run."
+    },
+    {
+      "id": "driver-issues",
+      "surface": "driver",
+      "path": "/driver/issues",
+      "title": "My reports",
+      "kind": "list",
+      "entity": "BusIssue",
+      "about": "Own issue reports with type and status.",
+      "lead": "Issues you reported and their status.",
+      "empty": "No reports. Use Report an issue if something goes wrong."
+    },
+    {
+      "id": "driver-issue-new",
+      "surface": "driver",
+      "path": "/driver/issues/new",
+      "title": "Report an issue",
+      "kind": "form",
+      "entity": "BusIssue",
+      "about": "Choose bus, trip, type, describe it and pin the location.",
+      "lead": "Breakdown, accident or delay: tell the office."
+    },
+    {
+      "id": "driver-issue",
+      "surface": "driver",
+      "path": "/driver/issues/[id]",
+      "title": "Issue",
+      "kind": "record",
+      "entity": "BusIssue",
+      "about": "One report with status and resolution note.",
+      "lead": "What the office did about it."
+    },
+    {
+      "id": "driver-routes",
+      "surface": "driver",
+      "path": "/driver/routes",
+      "title": "Routes",
+      "kind": "list",
+      "entity": "Route",
+      "about": "Routes with start, end and journey time.",
+      "lead": "Routes and their stops.",
+      "empty": "No routes available."
+    },
+    {
+      "id": "driver-announcements",
+      "surface": "driver",
+      "path": "/driver/announcements",
+      "title": "Announcements",
+      "kind": "list",
+      "entity": "Announcement",
+      "about": "Active announcements for drivers.",
+      "lead": "Notices from the transport office.",
+      "empty": "No announcements."
+    },
+    {
+      "id": "driver-notifications",
+      "surface": "driver",
+      "path": "/driver/notifications",
+      "title": "Notifications",
+      "kind": "inbox",
+      "about": "Notifications with read/unread and mark all read (notificationCenter element).",
+      "custom": true,
+      "components": [
+        "notificationCenter"
+      ],
+      "map": {
+        "sections": [
+          {
+            "id": "notification-inbox",
+            "title": "Your notifications",
+            "intent": "Driver reads unread and read notifications about trips, assignments and announcements, and marks them all read.",
+            "links": [
+              "driver-announcements",
+              "driver-trips"
+            ],
+            "uses": [
+              "notificationCenter"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "driver-settings",
+      "surface": "driver",
+      "path": "/driver/settings",
+      "title": "Account settings",
+      "kind": "settings",
+      "about": "accountSettings and sessions.",
+      "lead": "Password, email and sessions.",
+      "map": {
+        "sections": [
+          {
+            "id": "account",
+            "title": "Your account",
+            "intent": "The driver updates their name and changes their password.",
+            "uses": [
+              "accountSettings"
+            ]
+          },
+          {
+            "id": "signed-in-devices",
+            "title": "Signed-in devices",
+            "intent": "The driver sees the phones and browsers signed in to their account and signs out any they don't recognise.",
+            "uses": [
+              "sessions"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "surfaces": {
+    "entry": {
+      "layout": "storefront",
+      "access": "public",
+      "basePath": "/",
+      "home": "sign-in"
+    },
+    "student": {
+      "layout": "account",
+      "access": "STUDENT",
+      "basePath": "/my",
+      "home": "student-home",
+      "menu": "student"
+    },
+    "office": {
+      "layout": "console",
+      "access": "ADMIN|TRANSPORT_HEAD",
+      "basePath": "/office",
+      "home": "office-home",
+      "menu": "office"
+    },
+    "driver": {
+      "layout": "console",
+      "access": "DRIVER",
+      "basePath": "/driver",
+      "home": "driver-home",
+      "menu": "driver"
+    }
+  },
+  "navbar": {
+    "account": {
+      "signedOut": [
+        {
+          "label": "Sign in to NUML Smart Bus",
+          "page": "sign-in",
+          "icon": "Bus"
+        }
+      ],
+      "byRole": {
+        "STUDENT": [
+          {
+            "label": "Your details",
+            "page": "student-profile",
+            "icon": "GraduationCap"
+          },
+          {
+            "label": "Emergency contacts",
+            "page": "student-contacts",
+            "icon": "Phone"
+          },
+          {
+            "label": "Account settings",
+            "page": "student-settings",
+            "icon": "KeyRound"
+          }
+        ],
+        "ADMIN": [
+          {
+            "label": "Account settings",
+            "page": "office-settings",
+            "icon": "KeyRound"
+          }
+        ],
+        "TRANSPORT_HEAD": [
+          {
+            "label": "Account settings",
+            "page": "office-settings",
+            "icon": "KeyRound"
+          }
+        ],
+        "DRIVER": [
+          {
+            "label": "Account settings",
+            "page": "driver-settings",
+            "icon": "KeyRound"
+          }
+        ]
+      }
+    }
+  },
+  "footer": {
+    "note": "NUML Multan transport office",
+    "about": "Online bus cards, applications and live bus tracking for NUML Multan."
+  },
+  "menus": {
+    "student": [
+      {
+        "label": "My transport",
+        "items": [
+          {
+            "label": "My transport",
+            "page": "student-home",
+            "icon": "House"
+          },
+          {
+            "label": "Track my bus",
+            "page": "student-track",
+            "icon": "Navigation"
+          },
+          {
+            "label": "My bus card",
+            "page": "student-card",
+            "icon": "CreditCard"
+          },
+          {
+            "label": "Routes",
+            "page": "student-routes",
+            "icon": "Route"
+          },
+          {
+            "label": "Applications",
+            "page": "student-applications",
+            "icon": "ClipboardList"
+          },
+          {
+            "label": "Fee vouchers",
+            "page": "student-vouchers",
+            "icon": "Receipt"
+          },
+          {
+            "label": "Complaints",
+            "page": "student-complaints",
+            "icon": "MessageSquareWarning"
+          },
+          {
+            "label": "Notifications",
+            "page": "student-notifications",
+            "icon": "Bell",
+            "badge": "unread"
+          }
+        ]
+      }
+    ],
+    "office": [
+      {
+        "label": "Today",
+        "items": [
+          {
+            "label": "Needs attention",
+            "page": "office-home",
+            "icon": "ListChecks"
+          },
+          {
+            "label": "Live fleet map",
+            "page": "office-fleet-map",
+            "icon": "MapPin"
+          }
+        ]
+      },
+      {
+        "label": "Students",
+        "items": [
+          {
+            "label": "Students",
+            "page": "office-students",
+            "icon": "GraduationCap",
+            "badge": {
+              "entity": "Student",
+              "states": [
+                "AWAITING_APPROVAL"
+              ]
+            }
+          },
+          {
+            "label": "Applications",
+            "page": "office-applications",
+            "icon": "ClipboardList",
+            "badge": {
+              "entity": "TransportApplication",
+              "states": [
+                "PENDING"
+              ]
+            }
+          },
+          {
+            "label": "Fee vouchers",
+            "page": "office-vouchers",
+            "icon": "Receipt",
+            "badge": {
+              "entity": "FeeVoucher",
+              "states": [
+                "UPLOADED"
+              ]
+            }
+          },
+          {
+            "label": "Bus cards",
+            "page": "office-cards",
+            "icon": "CreditCard"
+          },
+          {
+            "label": "Complaints",
+            "page": "office-complaints",
+            "icon": "MessageSquareWarning",
+            "badge": {
+              "entity": "Complaint",
+              "states": [
+                "OPEN"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "Fleet",
+        "items": [
+          {
+            "label": "Buses",
+            "page": "office-buses",
+            "icon": "Bus"
+          },
+          {
+            "label": "Routes",
+            "page": "office-routes",
+            "icon": "Route"
+          },
+          {
+            "label": "Trips",
+            "page": "office-trips",
+            "icon": "CalendarDays"
+          }
+        ]
+      },
+      {
+        "label": "Oversight",
+        "items": [
+          {
+            "label": "Reports",
+            "page": "office-reports",
+            "icon": "ChartColumn"
+          },
+          {
+            "label": "People",
+            "page": "office-people",
+            "icon": "Users"
+          }
+        ]
+      }
+    ],
+    "driver": [
+      {
+        "label": "Driving",
+        "items": [
+          {
+            "label": "My day",
+            "page": "driver-home",
+            "icon": "House"
+          },
+          {
+            "label": "My trips",
+            "page": "driver-trips",
+            "icon": "CalendarDays"
+          },
+          {
+            "label": "Report an issue",
+            "page": "driver-issue-new",
+            "icon": "TriangleAlert"
+          },
+          {
+            "label": "My reports",
+            "page": "driver-issues",
+            "icon": "ClipboardList"
+          },
+          {
+            "label": "Routes",
+            "page": "driver-routes",
+            "icon": "Route"
+          },
+          {
+            "label": "Announcements",
+            "page": "driver-announcements",
+            "icon": "Megaphone"
+          },
+          {
+            "label": "Notifications",
+            "page": "driver-notifications",
+            "icon": "Bell",
+            "badge": "unread"
+          }
+        ]
+      }
+    ]
+  },
+  "labels": {
+    "entities": {
+      "Student": {
+        "name": "Student",
+        "plural": "Students",
+        "icon": "GraduationCap"
+      },
+      "EmergencyContact": {
+        "name": "Emergency contact",
+        "plural": "Emergency contacts",
+        "icon": "Phone"
+      },
+      "TransportApplication": {
+        "name": "Application",
+        "plural": "Applications",
+        "icon": "ClipboardList"
+      },
+      "FeeVoucher": {
+        "name": "Fee voucher",
+        "plural": "Fee vouchers",
+        "icon": "Receipt"
+      },
+      "Route": {
+        "name": "Route",
+        "plural": "Routes",
+        "icon": "Route"
+      },
+      "RouteStop": {
+        "name": "Stop",
+        "plural": "Stops",
+        "icon": "MapPinned"
+      },
+      "RouteSchedule": {
+        "name": "Schedule",
+        "plural": "Schedules",
+        "icon": "CalendarClock"
+      },
+      "Bus": {
+        "name": "Bus",
+        "plural": "Buses",
+        "icon": "Bus"
+      },
+      "Driver": {
+        "name": "Driver",
+        "plural": "Drivers",
+        "icon": "UserCog"
+      },
+      "BusDriverAssignment": {
+        "name": "Driver assignment",
+        "plural": "Driver assignments",
+        "icon": "Link"
+      },
+      "BusRouteAssignment": {
+        "name": "Route assignment",
+        "plural": "Route assignments",
+        "icon": "Waypoints"
+      },
+      "MaintenanceLog": {
+        "name": "Maintenance job",
+        "plural": "Maintenance",
+        "icon": "Wrench"
+      },
+      "BusCard": {
+        "name": "Bus card",
+        "plural": "Bus cards",
+        "icon": "CreditCard"
+      },
+      "IoTDevice": {
+        "name": "GPS device",
+        "plural": "GPS devices",
+        "icon": "Satellite"
+      },
+      "LiveBusLocation": {
+        "name": "Live location",
+        "plural": "Live locations",
+        "icon": "Radio"
+      },
+      "GpsLog": {
+        "name": "GPS fix",
+        "plural": "GPS history",
+        "icon": "History"
+      },
+      "Trip": {
+        "name": "Trip",
+        "plural": "Trips",
+        "icon": "CalendarDays"
+      },
+      "BusIssue": {
+        "name": "Bus issue",
+        "plural": "Bus issues",
+        "icon": "TriangleAlert"
+      },
+      "Complaint": {
+        "name": "Complaint",
+        "plural": "Complaints",
+        "icon": "MessageSquareWarning"
+      },
+      "Announcement": {
+        "name": "Announcement",
+        "plural": "Announcements",
+        "icon": "Megaphone"
+      },
+      "SystemConfig": {
+        "name": "Setting",
+        "plural": "System settings",
+        "icon": "SlidersHorizontal"
+      },
+      "AuditLog": {
+        "name": "Audit entry",
+        "plural": "Audit log",
+        "icon": "ScrollText"
+      }
+    },
+    "states": {
+      "studentFlow": {
+        "AWAITING_APPROVAL": {
+          "text": "Awaiting approval",
+          "tone": "warning"
+        },
+        "APPROVED": {
+          "text": "Approved",
+          "tone": "success"
+        },
+        "DEACTIVATED": {
+          "text": "Deactivated",
+          "tone": "muted"
+        }
+      },
+      "transportApplicationFlow": {
+        "PENDING": {
+          "text": "Pending",
+          "tone": "warning"
+        },
+        "UNDER_REVIEW": {
+          "text": "Under review",
+          "tone": "info"
+        },
+        "APPROVED": {
+          "text": "Approved",
+          "tone": "success"
+        },
+        "REJECTED": {
+          "text": "Rejected",
+          "tone": "danger"
+        },
+        "CANCELLED": {
+          "text": "Cancelled",
+          "tone": "muted"
+        }
+      },
+      "feeVoucherFlow": {
+        "UPLOADED": {
+          "text": "Uploaded",
+          "tone": "warning"
+        },
+        "UNDER_REVIEW": {
+          "text": "Being checked",
+          "tone": "info"
+        },
+        "VERIFIED": {
+          "text": "Verified",
+          "tone": "success"
+        },
+        "REJECTED": {
+          "text": "Rejected",
+          "tone": "danger"
+        }
+      },
+      "busCardFlow": {
+        "ACTIVE": {
+          "text": "Active",
+          "tone": "success"
+        },
+        "SUSPENDED": {
+          "text": "Suspended",
+          "tone": "warning"
+        },
+        "REVOKED": {
+          "text": "Revoked",
+          "tone": "danger"
+        },
+        "EXPIRED": {
+          "text": "Expired",
+          "tone": "muted"
+        }
+      },
+      "tripFlow": {
+        "SCHEDULED": {
+          "text": "Scheduled",
+          "tone": "neutral"
+        },
+        "ONGOING": {
+          "text": "On the road",
+          "tone": "info"
+        },
+        "DELAYED": {
+          "text": "Delayed",
+          "tone": "warning"
+        },
+        "COMPLETED": {
+          "text": "Completed",
+          "tone": "success"
+        },
+        "CANCELLED": {
+          "text": "Cancelled",
+          "tone": "muted"
+        }
+      },
+      "busIssueFlow": {
+        "OPEN": {
+          "text": "Open",
+          "tone": "danger"
+        },
+        "IN_PROGRESS": {
+          "text": "In progress",
+          "tone": "info"
+        },
+        "RESOLVED": {
+          "text": "Resolved",
+          "tone": "success"
+        },
+        "CLOSED": {
+          "text": "Closed",
+          "tone": "muted"
+        }
+      },
+      "complaintFlow": {
+        "OPEN": {
+          "text": "Open",
+          "tone": "warning"
+        },
+        "IN_PROGRESS": {
+          "text": "In progress",
+          "tone": "info"
+        },
+        "RESOLVED": {
+          "text": "Resolved",
+          "tone": "success"
+        },
+        "CLOSED": {
+          "text": "Closed",
+          "tone": "muted"
+        }
+      },
+      "maintenanceLogFlow": {
+        "SCHEDULED": {
+          "text": "Scheduled",
+          "tone": "neutral"
+        },
+        "IN_PROGRESS": {
+          "text": "In the workshop",
+          "tone": "info"
+        },
+        "COMPLETED": {
+          "text": "Done",
+          "tone": "success"
+        }
+      },
+      "busFlow": {
+        "ACTIVE": {
+          "text": "In service",
+          "tone": "success"
+        },
+        "INACTIVE": {
+          "text": "Out of use",
+          "tone": "muted"
+        },
+        "UNDER_MAINTENANCE": {
+          "text": "In maintenance",
+          "tone": "warning"
+        },
+        "RETIRED": {
+          "text": "Retired",
+          "tone": "muted"
+        }
+      },
+      "routeFlow": {
+        "ACTIVE": {
+          "text": "Running",
+          "tone": "success"
+        },
+        "SUSPENDED": {
+          "text": "Suspended",
+          "tone": "warning"
+        },
+        "TEMPORARILY_CLOSED": {
+          "text": "Temporarily closed",
+          "tone": "warning"
+        },
+        "RETIRED": {
+          "text": "Retired",
+          "tone": "muted"
+        }
+      }
+    }
+  },
+  "auth": {
+    "signInPage": "sign-in",
+    "landing": {
+      "STUDENT": "student-home",
+      "ADMIN": "office-home",
+      "TRANSPORT_HEAD": "office-home",
+      "DRIVER": "driver-home"
+    },
+    "registerPage": "sign-up"
+  },
+  "entities": {
+    "Student": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "studentId",
+          "firstName",
+          "lastName",
+          "department",
+          "program",
+          "semester",
+          "state"
+        ],
+        "form": [
+          "firstName",
+          "lastName",
+          "fatherName",
+          "dateOfBirth",
+          "gender",
+          "phone",
+          "department",
+          "program",
+          "semester",
+          "sessionYear",
+          "profilePhoto",
+          "address",
+          "studentId",
+          "email"
+        ],
+        "search": [
+          "studentId",
+          "firstName",
+          "lastName",
+          "cnic"
+        ]
+      },
+      "detail": {
+        "include": {
+          "applications": [
+            "reference",
+            "academicYear",
+            "semester",
+            "state"
+          ],
+          "emergencyContacts": [
+            "name",
+            "relationship",
+            "phone"
+          ],
+          "vouchers": [
+            "reference",
+            "amount",
+            "state"
+          ],
+          "complaints": [
+            "reference",
+            "subject",
+            "state"
+          ]
+        }
+      }
+    },
+    "EmergencyContact": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "STUDENT|ADMIN",
+        "update": "STUDENT|ADMIN",
+        "delete": "STUDENT|ADMIN"
+      },
+      "ui": {
+        "list": [
+          "name",
+          "relationship",
+          "phone",
+          "isActive"
+        ],
+        "form": [
+          "name",
+          "relationship",
+          "phone",
+          "altPhone",
+          "isActive"
+        ]
+      }
+    },
+    "TransportApplication": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "STUDENT|ADMIN",
+        "update": "STUDENT|ADMIN",
+        "delete": "ADMIN"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "student",
+          "route",
+          "academicYear",
+          "semester",
+          "state"
+        ],
+        "form": [
+          "route",
+          "academicYear",
+          "semester",
+          "pickupStop",
+          "dropoffStop",
+          "remarks"
+        ],
+        "search": [
+          "reference"
+        ]
+      },
+      "detail": {
+        "include": {
+          "vouchers": [
+            "reference",
+            "amount",
+            "state"
+          ],
+          "cards": [
+            "reference",
+            "validUntil",
+            "state"
+          ]
+        }
+      }
+    },
+    "FeeVoucher": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "STUDENT|ADMIN",
+        "update": "STUDENT|ADMIN",
+        "delete": "ADMIN"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "student",
+          "amount",
+          "bankName",
+          "paidDate",
+          "state"
+        ],
+        "form": [
+          "application",
+          "file",
+          "bankName",
+          "transactionRef",
+          "paidDate"
+        ],
+        "search": [
+          "reference",
+          "transactionRef"
+        ]
+      }
+    },
+    "Route": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "routeCode",
+          "name",
+          "startPoint",
+          "endPoint",
+          "estimatedTime",
+          "fareAmount",
+          "state"
+        ],
+        "form": [
+          "routeCode",
+          "name",
+          "startPoint",
+          "endPoint",
+          "distanceKm",
+          "estimatedTime",
+          "fareAmount",
+          "description"
+        ],
+        "search": [
+          "routeCode",
+          "name"
+        ]
+      },
+      "detail": {
+        "include": {
+          "stops": [
+            "stopName",
+            "stopOrder",
+            "landmark",
+            "estimatedETA"
+          ],
+          "schedules": [
+            "dayOfWeek",
+            "departureTime",
+            "arrivalTime",
+            "isActive"
+          ]
+        }
+      }
+    },
+    "RouteStop": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "route",
+          "stopOrder",
+          "stopName",
+          "landmark"
+        ],
+        "form": [
+          "route",
+          "stopName",
+          "stopOrder",
+          "landmark",
+          "location",
+          "estimatedETA"
+        ]
+      }
+    },
+    "RouteSchedule": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "route",
+          "dayOfWeek",
+          "departureTime",
+          "arrivalTime",
+          "isActive"
+        ],
+        "form": [
+          "route",
+          "dayOfWeek",
+          "departureTime",
+          "arrivalTime",
+          "isActive"
+        ]
+      }
+    },
+    "Bus": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "busNumber",
+          "registrationPlate",
+          "make",
+          "capacity",
+          "seatsUsed",
+          "insuranceExpiry",
+          "lastServiceDate",
+          "state"
+        ],
+        "form": [
+          "busNumber",
+          "registrationPlate",
+          "make",
+          "model",
+          "year",
+          "capacity",
+          "insuranceExpiry",
+          "lastServiceDate",
+          "notes"
+        ],
+        "search": [
+          "busNumber",
+          "registrationPlate"
+        ]
+      },
+      "detail": {
+        "include": {
+          "driverAssignments": [
+            "driver",
+            "assignedAt",
+            "removedAt"
+          ],
+          "routeAssignments": [
+            "route",
+            "assignedAt",
+            "removedAt"
+          ],
+          "maintenance": [
+            "reference",
+            "title",
+            "scheduledDate",
+            "state"
+          ],
+          "cards": [
+            "reference",
+            "student",
+            "state"
+          ]
+        }
+      }
+    },
+    "Driver": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "employeeId",
+          "firstName",
+          "lastName",
+          "phone",
+          "licenseExpiry",
+          "isAvailable"
+        ],
+        "form": [
+          "firstName",
+          "lastName",
+          "email",
+          "employeeId",
+          "phone",
+          "licenseNumber",
+          "licenseExpiry",
+          "experience",
+          "profilePhoto",
+          "isAvailable"
+        ],
+        "search": [
+          "employeeId",
+          "firstName",
+          "lastName"
+        ]
+      },
+      "detail": {
+        "include": {
+          "busAssignments": [
+            "bus",
+            "assignedAt",
+            "removedAt"
+          ],
+          "trips": [
+            "reference",
+            "route",
+            "scheduledStart",
+            "state"
+          ]
+        }
+      }
+    },
+    "BusDriverAssignment": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "bus",
+          "driver",
+          "assignedAt",
+          "removedAt"
+        ],
+        "form": [
+          "bus",
+          "driver",
+          "assignedAt",
+          "notes"
+        ]
+      }
+    },
+    "BusRouteAssignment": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "bus",
+          "route",
+          "assignedAt",
+          "removedAt"
+        ],
+        "form": [
+          "bus",
+          "route",
+          "assignedAt"
+        ]
+      }
+    },
+    "MaintenanceLog": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "bus",
+          "title",
+          "scheduledDate",
+          "cost",
+          "state"
+        ],
+        "form": [
+          "bus",
+          "title",
+          "description",
+          "scheduledDate",
+          "cost",
+          "serviceProvider",
+          "notes"
+        ],
+        "search": [
+          "reference",
+          "title"
+        ]
+      }
+    },
+    "BusCard": {
+      "api": {
+        "list": "STUDENT|ADMIN|TRANSPORT_HEAD",
+        "detail": "STUDENT|ADMIN|TRANSPORT_HEAD",
+        "create": "ADMIN",
+        "update": "ADMIN|TRANSPORT_HEAD",
+        "delete": "ADMIN|TRANSPORT_HEAD"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "student",
+          "bus",
+          "route",
+          "validUntil",
+          "state"
+        ],
+        "search": [
+          "reference"
+        ],
+        "public": [
+          "reference",
+          "qrCode",
+          "validFrom",
+          "validUntil",
+          "state"
+        ],
+        "publicKey": "qrCode"
+      },
+      "publicWhere": {
+        "state": [
+          "ACTIVE",
+          "SUSPENDED",
+          "REVOKED",
+          "EXPIRED"
+        ]
+      }
+    },
+    "IoTDevice": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "deviceUID",
+          "bus",
+          "isSimulated",
+          "isOnline",
+          "lastPingAt"
+        ],
+        "form": [
+          "bus",
+          "deviceUID",
+          "simNumber",
+          "simProvider",
+          "firmwareVersion",
+          "isSimulated",
+          "installedAt"
+        ],
+        "search": [
+          "deviceUID"
+        ]
+      }
+    },
+    "LiveBusLocation": {
+      "api": {
+        "list": "STUDENT|ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "STUDENT|ADMIN|TRANSPORT_HEAD|DRIVER"
+      }
+    },
+    "GpsLog": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD",
+        "detail": "ADMIN|TRANSPORT_HEAD"
+      }
+    },
+    "Trip": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "bus",
+          "route",
+          "driver",
+          "scheduledStart",
+          "delayMinutes",
+          "state"
+        ],
+        "form": [
+          "bus",
+          "route",
+          "driver",
+          "scheduledStart",
+          "scheduledEnd",
+          "delayMinutes",
+          "notes"
+        ],
+        "search": [
+          "reference"
+        ],
+        "dateField": "scheduledStart"
+      },
+      "detail": {
+        "include": {
+          "issues": [
+            "reference",
+            "issueType",
+            "state"
+          ]
+        }
+      }
+    },
+    "BusIssue": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "bus",
+          "issueType",
+          "driver",
+          "state"
+        ],
+        "form": [
+          "bus",
+          "trip",
+          "issueType",
+          "description",
+          "location",
+          "driver"
+        ],
+        "search": [
+          "reference"
+        ]
+      }
+    },
+    "Complaint": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER|STUDENT",
+        "create": "STUDENT|ADMIN",
+        "update": "STUDENT|ADMIN",
+        "delete": "ADMIN"
+      },
+      "ui": {
+        "list": [
+          "reference",
+          "student",
+          "subject",
+          "state"
+        ],
+        "form": [
+          "subject",
+          "description",
+          "attachment"
+        ],
+        "search": [
+          "reference",
+          "subject"
+        ]
+      }
+    },
+    "Announcement": {
+      "api": {
+        "list": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "detail": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "create": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "update": "ADMIN|TRANSPORT_HEAD|DRIVER",
+        "delete": "ADMIN|TRANSPORT_HEAD|DRIVER"
+      },
+      "ui": {
+        "list": [
+          "title",
+          "targetRole",
+          "isActive",
+          "publishedAt",
+          "expiresAt"
+        ],
+        "form": [
+          "title",
+          "body",
+          "targetRole",
+          "isActive",
+          "publishedAt",
+          "expiresAt"
+        ],
+        "search": [
+          "title"
+        ]
+      }
+    },
+    "SystemConfig": {
+      "api": {
+        "list": "TRANSPORT_HEAD",
+        "detail": "TRANSPORT_HEAD",
+        "create": "TRANSPORT_HEAD",
+        "update": "TRANSPORT_HEAD",
+        "delete": "TRANSPORT_HEAD"
+      },
+      "ui": {
+        "list": [
+          "key",
+          "value",
+          "description"
+        ],
+        "form": [
+          "key",
+          "value",
+          "description"
+        ],
+        "search": [
+          "key"
+        ]
+      }
+    },
+    "AuditLog": {
+      "api": {
+        "list": "TRANSPORT_HEAD",
+        "detail": "TRANSPORT_HEAD"
+      },
+      "ui": {
+        "list": [
+          "createdAt",
+          "actor",
+          "action",
+          "entity"
+        ],
+        "search": [
+          "actor",
+          "action",
+          "entity"
+        ]
+      }
+    }
+  },
+  "lead": {
+    "page": "student-home",
+    "because": "because students check application, card and bus there first"
+  }
+}

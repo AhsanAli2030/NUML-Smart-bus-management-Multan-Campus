@@ -1,0 +1,32 @@
+{
+  "Bus": {"busNumber": [
+    "NUML-001",
+    "NUML-002",
+    "NUML-003",
+    "NUML-004",
+    "NUML-005",
+    "NUML-006",
+    "NUML-007",
+    "NUML-008",
+    "NUML-009",
+    "NUML-010",
+    "NUML-011",
+    "NUML-012"
+  ]},
+  "Route": {"name": [
+    "Gulgasht Express",
+    "Bosan Road Line",
+    "Cantt Loop",
+    "Vehari Chowk Line",
+    "Shah Rukn-e-Alam Line",
+    "Kumharanwala Line"
+  ]},
+  "Announcement": {"title": [
+    "Fall semester registration open",
+    "Route R-02 diversion tomorrow",
+    "Bus cards renewal reminder",
+    "Holiday schedule",
+    "New stop at Gulgasht",
+    "Fee voucher deadline"
+  ]}
+}

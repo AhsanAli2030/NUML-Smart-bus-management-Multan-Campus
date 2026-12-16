@@ -1,0 +1,21 @@
+# private
+.env
+.env.*
+!.env.example
+demo-logins.txt*
+.public-url
+
+# installed and built
+node_modules/
+.next/
+dist/
+api/src/generated/
+*.tsbuildinfo
+next-env.d.ts
+.studio-check*
+
+# old file database
+api/pgdata*
+
+.logs/
+.DS_Store

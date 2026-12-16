@@ -1,0 +1,6 @@
+{"kind": "stateMachine", "name": "routeFlow", "label": "Route lifecycle", "subject": "Route", "initial": "ACTIVE", "states": ["ACTIVE", "SUSPENDED", "TEMPORARILY_CLOSED", "RETIRED"], "final": ["RETIRED"], "transitions": [
+  {"action": "suspendRoute", "label": "Suspend", "from": ["ACTIVE"], "to": "SUSPENDED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [{"set": {"suspendedAt": "$now", "stateNote": "$note"}}]},
+  {"action": "closeRoute", "label": "Close temporarily", "from": ["ACTIVE"], "to": "TEMPORARILY_CLOSED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [{"set": {"temporarilyClosedAt": "$now", "stateNote": "$note"}}]},
+  {"action": "reopenRoute", "label": "Reopen", "from": ["SUSPENDED", "TEMPORARILY_CLOSED"], "to": "ACTIVE", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"activeAt": "$now"}}]},
+  {"action": "retireRoute", "label": "Retire", "from": ["ACTIVE", "SUSPENDED", "TEMPORARILY_CLOSED"], "to": "RETIRED", "roles": "TRANSPORT_HEAD", "effects": [{"set": {"retiredAt": "$now"}}], "ui": {"confirm": "Retire this route permanently?", "danger": true}}
+]}

@@ -1,0 +1,19 @@
+{"kind": "stateMachine", "name": "maintenanceLogFlow", "label": "Maintenance lifecycle", "subject": "MaintenanceLog", "initial": "SCHEDULED", "states": ["SCHEDULED", "IN_PROGRESS", "COMPLETED"], "final": ["COMPLETED"], "transitions": [
+  {"action": "startMaintenance", "label": "Start work", "from": ["SCHEDULED"], "to": "IN_PROGRESS", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [
+    {"set": {"inProgressAt": "$now"}},
+    {"transition": {
+      "workflow": "busFlow",
+      "action": "toMaintenance",
+      "target": "$row.bus",
+      "when": ["ACTIVE", "INACTIVE"]
+    }}
+  ]},
+  {"action": "completeMaintenance", "label": "Complete", "from": ["IN_PROGRESS"], "to": "COMPLETED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireFields": ["cost"]}, "effects": [
+    {"transition": {
+      "workflow": "busFlow",
+      "action": "backToService",
+      "target": "$row.bus",
+      "when": ["UNDER_MAINTENANCE"]
+    }}
+  ]}
+]}

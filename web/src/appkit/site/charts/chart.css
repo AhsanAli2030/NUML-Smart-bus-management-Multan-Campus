@@ -1,0 +1,219 @@
+:root,
+[data-tone] {
+  
+  --chart-ground: var(--background);
+
+  --chartory-font-sans: var(--font-primary), ui-sans-serif, system-ui, sans-serif;
+
+  
+  --chartory-composer-field: var(--chart-ground);
+  --chartory-composer-shell: var(--chart-ground);
+  --chartory-composer-edge: color-mix(in oklab, var(--border) 75%, var(--chart-ground));
+  --chartory-stroke-ring: transparent;
+  --chartory-fx-shell-10-30: none;
+  --chartory-fx-shell-8-24: none;
+
+  --chartory-text-strong: var(--foreground);
+  --chartory-text-action: var(--foreground);
+  --chartory-text-unselected: var(--muted-foreground);
+  --chartory-text-inverse: var(--background);
+  --chartory-text-on-data: var(--primary-foreground);
+  --chartory-text-on-tint: var(--foreground);
+  --chartory-surface-inverse: var(--foreground);
+  --chartory-chip-fill: var(--card);
+  --chartory-chip-stroke: var(--border);
+
+  --chartory-data-primary: var(--mark);
+  --chartory-data-primary-soft: color-mix(in oklab, var(--mark) 60%, var(--chart-ground));
+  --chartory-data-track: color-mix(in oklab, var(--foreground) 12%, var(--chart-ground));
+  --chartory-data-idle: color-mix(in oklab, var(--foreground) 12%, var(--chart-ground));
+  --chartory-data-area-top: color-mix(in oklab, var(--mark) 32%, transparent);
+  --chartory-data-area-bottom: color-mix(in oklab, var(--mark) 0%, transparent);
+
+  
+  --chartory-data-seq-1: color-mix(in oklab, var(--mark) 14%, color-mix(in oklab, var(--foreground) 8%, var(--chart-ground)));
+  --chartory-data-seq-2: color-mix(in oklab, var(--mark) 28%, color-mix(in oklab, var(--foreground) 4%, var(--chart-ground)));
+  --chartory-data-seq-3: color-mix(in oklab, var(--mark) 44%, var(--chart-ground));
+  --chartory-data-seq-4: color-mix(in oklab, var(--mark) 62%, var(--chart-ground));
+  --chartory-data-seq-5: color-mix(in oklab, var(--mark) 80%, var(--chart-ground));
+  --chartory-data-seq-6: var(--mark);
+
+  
+  --chartory-data-cat-1: var(--mark);
+  --chartory-data-cat-2: var(--accent-cat-2, var(--foreground));
+  --chartory-data-cat-3: var(--accent-cat-3, color-mix(in oklab, var(--mark) 62%, var(--chart-ground)));
+  --chartory-data-cat-4: var(--accent-cat-4, color-mix(in oklab, var(--foreground) 55%, var(--chart-ground)));
+  --chartory-data-cat-5: var(--accent-cat-5, color-mix(in oklab, var(--mark) 36%, var(--chart-ground)));
+  --chartory-data-cat-6: var(--accent-cat-6, color-mix(in oklab, var(--foreground) 32%, var(--chart-ground)));
+  --chartory-data-cat-7: var(--accent-cat-7, color-mix(in oklab, var(--mark) 22%, var(--chart-ground)));
+  --chartory-data-cat-8: var(--accent-cat-8, color-mix(in oklab, var(--mark) 78%, var(--chart-ground)));
+  --chartory-data-cat-9: var(--accent-cat-9, color-mix(in oklab, var(--foreground) 75%, var(--chart-ground)));
+  --chartory-data-cat-10: var(--accent-cat-10, color-mix(in oklab, var(--mark) 24%, var(--chart-ground)));
+
+  
+  --chartory-label-success: var(--mark-text);
+  --chartory-label-danger: var(--muted-foreground);
+  --chartory-label-warning: var(--mark-text);
+  --chartory-label-info: var(--foreground);
+  --chartory-status-success: var(--mark);
+  --chartory-status-success-bg: color-mix(in oklab, var(--mark) 16%, var(--chart-ground));
+  --chartory-status-danger: color-mix(in oklab, var(--foreground) 70%, var(--chart-ground));
+  --chartory-status-danger-bg: color-mix(in oklab, var(--foreground) 12%, var(--chart-ground));
+  --chartory-status-warning: color-mix(in oklab, var(--mark) 60%, var(--foreground));
+  --chartory-status-warning-bg: color-mix(in oklab, var(--mark) 12%, var(--chart-ground));
+  --chartory-status-info: var(--foreground);
+  --chartory-status-info-bg: color-mix(in oklab, var(--foreground) 10%, var(--chart-ground));
+}
+
+[data-tone='ink'] {
+  --chartory-data-cat-2: var(--band-cat-2, var(--foreground));
+  --chartory-data-cat-3: var(--band-cat-3, color-mix(in oklab, var(--mark) 62%, var(--chart-ground)));
+  --chartory-data-cat-4: var(--band-cat-4, color-mix(in oklab, var(--foreground) 55%, var(--chart-ground)));
+  --chartory-data-cat-5: var(--band-cat-5, color-mix(in oklab, var(--mark) 36%, var(--chart-ground)));
+  --chartory-data-cat-6: var(--band-cat-6, color-mix(in oklab, var(--foreground) 32%, var(--chart-ground)));
+  --chartory-data-cat-7: var(--band-cat-7, color-mix(in oklab, var(--mark) 22%, var(--chart-ground)));
+  --chartory-data-cat-8: var(--band-cat-8, color-mix(in oklab, var(--mark) 78%, var(--chart-ground)));
+  --chartory-data-cat-9: var(--band-cat-9, color-mix(in oklab, var(--foreground) 75%, var(--chart-ground)));
+  --chartory-data-cat-10: var(--band-cat-10, color-mix(in oklab, var(--mark) 24%, var(--chart-ground)));
+}
+
+[data-tone='accent'] {
+  --chartory-text-unselected: var(--foreground);
+  --chartory-label-danger: var(--foreground);
+  --chartory-data-cat-2: color-mix(in oklab, var(--foreground) 72%, var(--chart-ground));
+  --chartory-data-cat-3: color-mix(in oklab, var(--foreground) 52%, var(--chart-ground));
+  --chartory-data-cat-4: color-mix(in oklab, var(--foreground) 36%, var(--chart-ground));
+  --chartory-data-cat-5: color-mix(in oklab, var(--foreground) 86%, var(--chart-ground));
+  --chartory-data-cat-6: color-mix(in oklab, var(--foreground) 24%, var(--chart-ground));
+  --chartory-data-cat-7: color-mix(in oklab, var(--foreground) 62%, var(--chart-ground));
+  --chartory-data-cat-8: color-mix(in oklab, var(--foreground) 44%, var(--chart-ground));
+  --chartory-data-cat-9: color-mix(in oklab, var(--foreground) 78%, var(--chart-ground));
+  --chartory-data-cat-10: color-mix(in oklab, var(--foreground) 18%, var(--chart-ground));
+}
+
+.kit-chart {
+  container-type: inline-size;
+  width: 100%;
+}
+.kit-chart figure {
+  width: 100% !important;
+  margin: 0;
+}
+.kit-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  
+  overflow: visible;
+}
+.kit-chart-m,
+.kit-chart-l {
+  display: none;
+}
+@container (min-width: 26rem) {
+  .kit-chart-s {
+    display: none;
+  }
+  .kit-chart-m {
+    display: block;
+  }
+}
+@container (min-width: 40rem) {
+  .kit-chart-m {
+    display: none;
+  }
+  .kit-chart-l {
+    display: block;
+  }
+}
+
+:root {
+  --chartory-motion-entrance: 700ms;
+  --chartory-motion-stagger: 45ms;
+  --chartory-motion-hover: 150ms;
+  --chartory-motion-update: 500ms;
+  --chartory-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.cm-grow {
+  transform-origin: 50% 100%;
+}
+.cm-grow.cm-top {
+  transform-origin: 50% 0%;
+}
+.cm-grow.cm-left {
+  transform-origin: 0% 50%;
+}
+.cm-grow.cm-right {
+  transform-origin: 100% 50%;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  
+  .cm-root:not(.cm-play) .cm {
+    opacity: 0;
+    animation: kit-chart-failsafe 0s linear 5s forwards;
+  }
+  .cm-play .cm {
+    --cm-delay: calc(var(--o, 0) * var(--chartory-motion-stagger));
+    animation: var(--chartory-motion-entrance) var(--chartory-ease-settle) var(--cm-delay) both;
+  }
+  .cm-play .cm-after {
+    --cm-delay: calc(var(--chartory-motion-entrance) * 0.45 + var(--o, 0) * var(--chartory-motion-stagger));
+  }
+  .cm-play .cm-grow {
+    animation-name: cm-grow;
+  }
+  .cm-play .cm-grow.cm-left,
+  .cm-play .cm-grow.cm-right {
+    animation-name: cm-grow-x;
+  }
+  .cm-play .cm-draw,
+  .cm-play .cm-sweep {
+    stroke-dasharray: 1;
+    animation-name: cm-draw;
+  }
+  .cm-play .cm-reveal {
+    animation-name: cm-reveal;
+  }
+  .cm-play .cm-pop {
+    animation-name: cm-pop;
+  }
+  .cm-play .cm-fade {
+    animation-name: cm-fade;
+  }
+}
+@keyframes cm-grow {
+  from { transform: scaleY(0); }
+}
+@keyframes cm-grow-x {
+  from { transform: scaleX(0); }
+}
+@keyframes cm-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes cm-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes cm-pop {
+  from { transform: scale(0); }
+}
+@keyframes cm-fade {
+  from { opacity: 0; }
+}
+
+.cm {
+  transition: opacity var(--chartory-motion-hover) ease-out;
+}
+.cm-hl .cm:not(.cm-on) {
+  opacity: 0.35;
+}
+@keyframes kit-chart-failsafe {
+  to { opacity: 1; }
+}

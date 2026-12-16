@@ -1,0 +1,13 @@
+import type { VBarsData } from "../../plots/vbars";
+
+const track = "data/track";
+export const data: VBarsData = {
+  cats: ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP"],
+  vals: [48, 52, 61, 57, 66, 59, 71, 68, 40],
+  toks: [track, track, track, track, track, track, track, track, "data/primary"],
+  max: 80,
+  shape: "top",
+  inside: "flat",
+  ratio: 0.25,
+  fmt: (x) => x + "K",
+};

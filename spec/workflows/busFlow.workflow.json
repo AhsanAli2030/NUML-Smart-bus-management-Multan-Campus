@@ -1,0 +1,6 @@
+{"kind": "stateMachine", "name": "busFlow", "label": "Bus lifecycle", "subject": "Bus", "initial": "ACTIVE", "states": ["ACTIVE", "INACTIVE", "UNDER_MAINTENANCE", "RETIRED"], "final": ["RETIRED"], "transitions": [
+  {"action": "toMaintenance", "label": "Send to maintenance", "from": ["ACTIVE", "INACTIVE"], "to": "UNDER_MAINTENANCE", "roles": "ADMIN|TRANSPORT_HEAD|system", "effects": [{"set": {"underMaintenanceAt": "$now"}}]},
+  {"action": "backToService", "label": "Back in service", "from": ["UNDER_MAINTENANCE", "INACTIVE"], "to": "ACTIVE", "roles": "ADMIN|TRANSPORT_HEAD|system", "effects": [{"set": {"activeAt": "$now"}}]},
+  {"action": "deactivateBus", "label": "Take out of use", "from": ["ACTIVE"], "to": "INACTIVE", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"inactiveAt": "$now"}}]},
+  {"action": "retireBus", "label": "Retire", "from": ["ACTIVE", "INACTIVE", "UNDER_MAINTENANCE"], "to": "RETIRED", "roles": "TRANSPORT_HEAD", "effects": [{"set": {"retiredAt": "$now"}}], "ui": {"confirm": "Retire this bus permanently?", "danger": true}}
+]}

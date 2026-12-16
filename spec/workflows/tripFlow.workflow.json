@@ -1,0 +1,9 @@
+{"kind": "stateMachine", "name": "tripFlow", "label": "Trip lifecycle", "subject": "Trip", "initial": "SCHEDULED", "states": ["SCHEDULED", "ONGOING", "DELAYED", "COMPLETED", "CANCELLED"], "final": ["COMPLETED", "CANCELLED"], "transitions": [
+  {"action": "startTrip", "label": "Start trip", "from": ["SCHEDULED", "DELAYED"], "to": "ONGOING", "roles": "DRIVER|ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"actualStart": "$now"}}]},
+  {"action": "markDelayed", "label": "Report delay", "from": ["SCHEDULED", "ONGOING"], "to": "DELAYED", "roles": "DRIVER|ADMIN|TRANSPORT_HEAD", "input": {"delayMinutes": {"type": "int", "required": true, "label": "Delay (minutes)"}}, "pre": {"requireNote": true}, "effects": [
+    {"set": {"delayedAt": "$now", "stateNote": "$note"}},
+    {"notify": {"to": {"roles": ["STUDENT"]}, "title": "Your bus is running late.", "kind": "trips"}}
+  ]},
+  {"action": "endTrip", "label": "End trip", "from": ["ONGOING", "DELAYED"], "to": "COMPLETED", "roles": "DRIVER|ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"actualEnd": "$now"}}]},
+  {"action": "cancelTrip", "label": "Cancel", "from": ["SCHEDULED", "DELAYED"], "to": "CANCELLED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [{"set": {"cancelledAt": "$now", "stateNote": "$note"}}], "ui": {"confirm": "Cancel this trip?"}}
+]}

@@ -1,0 +1,14 @@
+/// A phone that sends its location for one bus. Only the hash of its link token is kept.
+model PhoneTracker {
+  id          String    @id @default(cuid())
+  busId       String
+  bus         Bus       @relation("PhoneTracker_bus", fields: [busId], references: [id], onDelete: Cascade)
+  label       String    @db.VarChar(80)
+  tokenHash   String    @unique @db.Char(64)
+  createdById String?
+  createdAt   DateTime  @default(now())
+  lastSeenAt  DateTime?
+  revokedAt   DateTime?
+
+  @@index([busId, revokedAt])
+}

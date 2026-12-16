@@ -1,0 +1,8 @@
+{"kind": "stateMachine", "name": "busIssueFlow", "label": "Bus issue lifecycle", "subject": "BusIssue", "initial": "OPEN", "states": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"], "final": ["CLOSED"], "transitions": [
+  {"action": "takeIssue", "label": "Take it on", "from": ["OPEN"], "to": "IN_PROGRESS", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"inProgressAt": "$now"}}]},
+  {"action": "resolveIssue", "label": "Resolve", "from": ["OPEN", "IN_PROGRESS"], "to": "RESOLVED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [
+    {"set": {"resolvedAt": "$now", "stateNote": "$note"}},
+    {"notify": {"to": {"roles": ["DRIVER"]}, "title": "Your reported issue was resolved.", "kind": "busIssues"}}
+  ]},
+  {"action": "closeIssue", "label": "Close", "from": ["RESOLVED"], "to": "CLOSED", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"closedAt": "$now"}}]}
+]}

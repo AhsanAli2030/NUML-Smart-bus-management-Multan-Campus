@@ -1,0 +1,35 @@
+{"kind": "stateMachine", "name": "busCardFlow", "label": "Bus card lifecycle", "subject": "BusCard", "initial": "ACTIVE", "states": ["ACTIVE", "SUSPENDED", "REVOKED", "EXPIRED"], "final": ["REVOKED", "EXPIRED"], "transitions": [
+  {"action": "suspendCard", "label": "Suspend", "from": ["ACTIVE"], "to": "SUSPENDED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [
+    {"set": {"suspendedAt": "$now", "stateNote": "$note"}},
+    {"notify": {"to": {"roles": ["STUDENT"]}, "title": "Your bus card is suspended.", "kind": "busCards"}}
+  ]},
+  {"action": "reactivateCard", "label": "Reactivate", "from": ["SUSPENDED"], "to": "ACTIVE", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [
+    {"set": {"activeAt": "$now"}},
+    {"notify": {"to": {"roles": ["STUDENT"]}, "title": "Your bus card is active again.", "kind": "busCards"}}
+  ]},
+  {
+    "action": "revokeCard",
+    "label": "Revoke",
+    "from": ["ACTIVE", "SUSPENDED"],
+    "to": "REVOKED",
+    "roles": "ADMIN|TRANSPORT_HEAD",
+    "pre": {"requireNote": true},
+    "effects": [
+      {"set": {"revokedAt": "$now", "stateNote": "$note"}},
+      {"notify": {"to": {"roles": ["STUDENT"]}, "title": "Your bus card was revoked.", "kind": "busCards"}}
+    ],
+    "ui": {"confirm": "Revoke this card permanently?", "danger": true}
+  },
+  {
+    "action": "expireCard",
+    "label": "Expire",
+    "from": ["ACTIVE", "SUSPENDED"],
+    "to": "EXPIRED",
+    "roles": "system",
+    "effects": [
+      {"set": {"expiredAt": "$now"}},
+      {"notify": {"to": {"roles": ["STUDENT"]}, "title": "Your bus card has expired.", "kind": "busCards"}}
+    ],
+    "timeout": {"after": "P0D", "since": "validUntil"}
+  }
+]}

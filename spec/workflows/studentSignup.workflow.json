@@ -1,0 +1,10 @@
+{"kind": "registration", "name": "studentSignup", "default": true, "role": "STUDENT", "principal": "Student", "userField": "user", "email": "email", "password": {"minLength": 8}, "fields": {
+  "studentId": {"required": true, "max": 120},
+  "firstName": {"required": true, "max": 120, "user": "firstName"},
+  "lastName": {"required": true, "max": 120, "user": "lastName"},
+  "phone": {},
+  "department": {"required": true, "max": 120},
+  "program": {"required": true, "max": 120},
+  "semester": {"required": true},
+  "sessionYear": {"required": true, "max": 120}
+}}

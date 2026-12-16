@@ -1,0 +1,13 @@
+{"users": [
+  {"email": "larsredmond@bustrackr.dev", "password": "demo1234", "firstName": "Lars", "lastName": "Redmond", "role": "ADMIN"},
+  {"email": "zainablozano@bustrackr.dev", "password": "demo1234", "firstName": "Zainab", "lastName": "Lozano", "role": "STUDENT"},
+  {"email": "imogendahl@bustrackr.dev", "password": "demo1234", "firstName": "Imogen", "lastName": "Dahl", "role": "TRANSPORT_HEAD"},
+  {"email": "sorenmacaulay@bustrackr.dev", "password": "demo1234", "firstName": "Soren", "lastName": "MacAulay", "role": "DRIVER"},
+  {"email": "felixpetrov@bustrackr.dev", "password": "demo1234", "firstName": "Felix", "lastName": "Petrov", "role": "STUDENT"},
+  {"email": "meilarsen@bustrackr.dev", "password": "demo1234", "firstName": "Mei", "lastName": "Larsen", "role": "STUDENT"},
+  {"email": "yararomero@bustrackr.dev", "password": "demo1234", "firstName": "Yara", "lastName": "Romero", "role": "STUDENT"},
+  {"email": "bilalkowalski@bustrackr.dev", "password": "demo1234", "firstName": "Bilal", "lastName": "Kowalski", "role": "STUDENT"},
+  {"email": "avanguyen@bustrackr.dev", "password": "demo1234", "firstName": "Ava", "lastName": "Nguyen", "role": "STUDENT"},
+  {"email": "hanabaker@bustrackr.dev", "password": "demo1234", "firstName": "Hana", "lastName": "Baker", "role": "STUDENT"},
+  {"email": "tomasowens@bustrackr.dev", "password": "demo1234", "firstName": "Tomás", "lastName": "Owens", "role": "STUDENT"}
+]}

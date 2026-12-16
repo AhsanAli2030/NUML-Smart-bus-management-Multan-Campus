@@ -1,0 +1,12 @@
+{"kind": "stateMachine", "name": "studentFlow", "label": "Student lifecycle", "subject": "Student", "initial": "AWAITING_APPROVAL", "states": ["AWAITING_APPROVAL", "APPROVED", "DEACTIVATED"], "final": [], "transitions": [
+  {"action": "approveStudent", "label": "Approve student", "from": ["AWAITING_APPROVAL"], "to": "APPROVED", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [
+    {"set": {"approvedAt": "$now"}},
+    {"notify": {
+      "to": {"roles": ["STUDENT"]},
+      "title": "Your NUML account is approved. You can now apply for transport.",
+      "kind": "students"
+    }}
+  ]},
+  {"action": "deactivateStudent", "label": "Deactivate", "from": ["AWAITING_APPROVAL", "APPROVED"], "to": "DEACTIVATED", "roles": "ADMIN|TRANSPORT_HEAD", "pre": {"requireNote": true}, "effects": [{"set": {"deactivatedAt": "$now", "stateNote": "$note"}}], "ui": {"confirm": "Deactivate this student account?"}},
+  {"action": "reactivateStudent", "label": "Reactivate", "from": ["DEACTIVATED"], "to": "APPROVED", "roles": "ADMIN|TRANSPORT_HEAD", "effects": [{"set": {"approvedAt": "$now"}}]}
+]}
