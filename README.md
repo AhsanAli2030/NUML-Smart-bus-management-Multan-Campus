@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="docs/video/numl-smart-bus-demo.mp4"><img src="docs/video/preview.gif" alt="Preview of the demo video. Click to watch the full video" width="860"></a>
+<a href="https://cdn.jsdelivr.net/gh/AhsanAli2030/NUML-Smart-bus-management-Multan-Campus@main/docs/video/numl-smart-bus-demo.mp4"><img src="docs/video/preview.gif" alt="Preview of the demo video. Click to watch the full video" width="860"></a>
 
-**[▶ Watch the full demo video (6 minutes, with captions)](docs/video/numl-smart-bus-demo.mp4)**
+**[▶ Watch the full demo video (6 minutes, with captions)](https://cdn.jsdelivr.net/gh/AhsanAli2030/NUML-Smart-bus-management-Multan-Campus@main/docs/video/numl-smart-bus-demo.mp4)**
 
 <img src="web/public/brand/numl-crest.png" alt="NUML crest" width="96">
 
