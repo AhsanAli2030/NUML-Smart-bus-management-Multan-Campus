@@ -19,3 +19,6 @@ api/pgdata*
 
 .logs/
 .DS_Store
+
+# files people upload
+api/uploads/

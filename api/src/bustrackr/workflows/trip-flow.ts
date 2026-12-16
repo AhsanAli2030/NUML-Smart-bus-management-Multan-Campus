@@ -44,7 +44,7 @@ export const tripFlowWorkflow: WorkflowDef = {
     const { tx, rt } = ctx;
     void tx;
     void rt;
-    ctx.row = await rt.write.update(tx, ctx, "Trip", ctx.row.id, async () => tx.trip.update({ where: { id: ctx.row.id }, data: { delayedAt: rt.now(), stateNote: ctx.note } }), ctx.row);
+    ctx.row = await rt.write.update(tx, ctx, "Trip", ctx.row.id, async () => tx.trip.update({ where: { id: ctx.row.id }, data: { delayedAt: rt.now(), stateNote: ctx.note, delayMinutes: ctx.input.delayMinutes as number } }), ctx.row);
     await rt.notify(tx, { users: [], roles: ["STUDENT"] }, { title: ("Your bus is running late."), body: null, link: null, entity: "Trip", recordId: ctx.row?.id ?? null, kind: "trips", actorId: ctx.actor?.id ?? null });
   },
     endTrip: async (ctx: StepCtx<Trip>): Promise<void> => {

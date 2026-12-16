@@ -11,13 +11,14 @@ import { t } from './text';
 export function ElUpload({
   form,
   name,
+  entity,
   accept = 'image',
   label,
   hint,
   studio,
   parts,
   className,
-}: ElBase & ElForm & { name: string; accept?: 'image' | 'document' | 'any'; label?: string; hint?: string }) {
+}: ElBase & ElForm & { name: string; entity?: string; accept?: 'image' | 'document' | 'any'; label?: string; hint?: string }) {
   const id = React.useId();
   const input = React.useRef<HTMLInputElement>(null);
   const [busy, setBusy] = React.useState(false);
@@ -37,11 +38,17 @@ export function ElUpload({
     }
     setBusy(true);
     try {
+      if (entity) {
+        const up = await api.uploadField(entity, name, file);
+        form.set(name, { id: up.id, name: up.name, size: up.size, mime: up.mime, kind: up.kind, url: up.url });
+        setFileName(up.name);
+        return;
+      }
       const saved = await api.upload(file, accept === 'image' ? 'image' : undefined);
       form.set(name, `/api/files/${encodeURIComponent(saved.key)}`);
       setFileName(saved.filename);
-    } catch {
-      setProblem(t('el.upload.failed'));
+    } catch (err) {
+      setProblem(entity && err instanceof Error && err.message ? err.message : t('el.upload.failed'));
     } finally {
       setBusy(false);
       if (input.current) input.current.value = '';

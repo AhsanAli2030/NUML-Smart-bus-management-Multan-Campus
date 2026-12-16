@@ -195,6 +195,13 @@ export function TrackMap({ buses = [], chosen, onChoose, stops = [], nextStop, m
   }, [ready, follow, lat, lng]);
 
   React.useEffect(() => {
+    const m = map.current;
+    if (!m || !ready || !follow || held.current || !me || target) return;
+    const at = pair(me.at);
+    if (!m.getBounds().pad(-0.15).contains(at)) m.panTo(at);
+  }, [ready, follow, me, target]);
+
+  React.useEffect(() => {
     const on = () => setFull(document.fullscreenElement === frame.current);
     document.addEventListener('fullscreenchange', on);
     return () => document.removeEventListener('fullscreenchange', on);

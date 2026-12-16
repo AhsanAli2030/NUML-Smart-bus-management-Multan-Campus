@@ -1,5 +1,9 @@
 <div align="center">
 
+<a href="docs/video/numl-smart-bus-demo.mp4"><img src="docs/video/preview.gif" alt="Preview of the demo video. Click to watch the full video" width="860"></a>
+
+**[▶ Watch the full demo video (6 minutes, with captions)](docs/video/numl-smart-bus-demo.mp4)**
+
 <img src="web/public/brand/numl-crest.png" alt="NUML crest" width="96">
 
 # NUML Smart Bus Management System
@@ -44,7 +48,7 @@ The transport office runs applications, fees, bus cards, routes, trips and the f
 - Review applications and fee vouchers, and issue bus cards
 - Manage routes, stops, timetables, buses, drivers and maintenance
 - Replay a finished trip on the map
-- View reports, the audit log and system settings
+- View reports and performance, and manage staff accounts
 
 It works on phones, tablets and computers, and has light and dark modes.
 
@@ -185,7 +189,7 @@ On macOS you can double-click `connect-ngrok.command` instead. With ngrok, a pho
 │   │   └── auth/            Sign-in and roles
 │   └── prisma/              Database schema and migrations
 ├── database/                MySQL export with demo data
-├── docs/images/             Screenshots
+├── docs/                    Demo video and screenshots
 ├── spec/                    The spec the app was first generated from
 ├── setup.sh                 First-time setup
 └── start.sh                 Starts everything
@@ -226,6 +230,7 @@ cd web && bun run dev
 
 - No email service is connected, so password reset links appear only in the office **System mailbox**.
 - Tracking needs an open browser page. Background tracking would need a mobile app.
+- The audit log page exists, but the API does not write entries to it yet. Each record still shows its own status history.
 
 ## Credits
 

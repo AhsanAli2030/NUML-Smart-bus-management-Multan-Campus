@@ -77,7 +77,7 @@ function NewFeeVoucher_1({ v }: { v: ViewCtx }) {
             {'PDF, JPG or PNG, up to 5 MB.'}
           </p>
         </div>
-        <ElUpload v={v} name={'file'} accept={'document'} label={'Challan file'} form={f} studio="pages/student-voucher-new/view/2/children/0/children/1/children/1" />
+        <ElUpload v={v} entity="FeeVoucher" name={'file'} accept={'document'} label={'Challan file'} form={f} studio="pages/student-voucher-new/view/2/children/0/children/1/children/1" />
       </section>
       <section data-studio="pages/student-voucher-new/view/2/children/0/children/2" className="pt-section">
         <div data-studio="pages/student-voucher-new/view/2/children/0/children/2/children/0">

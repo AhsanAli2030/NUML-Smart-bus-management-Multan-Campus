@@ -83,6 +83,15 @@ function ApplicationForm({ v, renewing, taken }: { v: ViewCtx; renewing?: string
     done: { href: renewing ? '/my/card' : '/my/applications', toast: renewing ? 'Renewal request sent to the transport office' : 'Application sent to the transport office' },
     initial: { route: qv(v, 'route', 'string'), semester: options[0]?.semester },
   });
+  const chosen = f.values.route;
+  const routeId = String(chosen?.id ?? chosen ?? '');
+  const held = React.useRef(routeId);
+  React.useEffect(() => {
+    if (held.current === routeId) return;
+    held.current = routeId;
+    f.set('pickupStop', undefined);
+    f.set('dropoffStop', undefined);
+  }, [routeId, f]);
   return (
     <form onSubmit={f.submit} noValidate data-cc-create="TransportApplication">
       <ElFormFields
@@ -93,8 +102,8 @@ function ApplicationForm({ v, renewing, taken }: { v: ViewCtx; renewing?: string
         fields={[
           { name: 'route', kind: 'ref', label: 'Route', required: true, field: { name: 'route', label: 'Route', type: 'relation', target: 'Route' } },
           { name: 'semester', kind: 'enum', label: 'Semester', required: true, hint: taken.length ? 'Semesters you have already applied for are not listed.' : undefined, options: options.map((o) => ({ value: o.semester, label: `${o.semester} (${o.academicYear})` })) },
-          { name: 'pickupStop', kind: 'ref', label: 'Pickup stop', field: { name: 'pickupStop', label: 'Pickup stop', type: 'relation', target: 'RouteStop', where: { route: '$form.route' } } },
-          { name: 'dropoffStop', kind: 'ref', label: 'Drop-off stop', field: { name: 'dropoffStop', label: 'Drop-off stop', type: 'relation', target: 'RouteStop', where: { route: '$form.route' } } },
+          { name: 'pickupStop', kind: 'ref', label: 'Pickup stop', hint: routeId ? undefined : 'Choose a route first.', field: { name: 'pickupStop', label: 'Pickup stop', type: 'relation', target: 'RouteStop', where: { route: routeId } } },
+          { name: 'dropoffStop', kind: 'ref', label: 'Drop-off stop', hint: routeId ? undefined : 'Choose a route first.', field: { name: 'dropoffStop', label: 'Drop-off stop', type: 'relation', target: 'RouteStop', where: { route: routeId } } },
           { name: 'remarks', kind: 'text', label: 'Remarks', type: 'textarea', rows: 3 },
         ]}
       />

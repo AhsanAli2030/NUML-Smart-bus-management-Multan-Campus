@@ -69,6 +69,7 @@ function NewComplaint_1({ v }: { v: ViewCtx }) {
         </h2>
         <ElUpload
           v={v}
+              entity="Complaint"
           name={'attachment'}
           accept={'any'}
           label={'Photo or file'}
