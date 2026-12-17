@@ -2,7 +2,7 @@
 
 <a href="https://cdn.jsdelivr.net/gh/AhsanAli2030/NUML-Smart-bus-management-Multan-Campus@main/docs/video/numl-smart-bus-demo.mp4"><img src="docs/video/preview.gif" alt="Preview of the demo video. Click to watch the full video" width="860"></a>
 
-**[▶ Watch the full demo video (6 minutes, with captions)](https://cdn.jsdelivr.net/gh/AhsanAli2030/NUML-Smart-bus-management-Multan-Campus@main/docs/video/numl-smart-bus-demo.mp4)**
+**[🌐 Open the live demo](https://numl-smart-bus.vercel.app)** · **[▶ Watch the full demo video (6 minutes, with captions)](https://cdn.jsdelivr.net/gh/AhsanAli2030/NUML-Smart-bus-management-Multan-Campus@main/docs/video/numl-smart-bus-demo.mp4)**
 
 <img src="web/public/brand/numl-crest.png" alt="NUML crest" width="96">
 
@@ -207,6 +207,17 @@ cd web && bun run dev
 - API documentation: http://localhost:5197/apis/v1/docs
 - After a schema change, add a folder to `api/prisma/migrations`, then run `bunx prisma migrate deploy` in `api/`.
 - The base of the app was generated from `spec/`. Running the generator again would overwrite the custom work.
+
+## Deploy online
+
+The live demo runs the website on Vercel and the API, MySQL and uploaded files on Railway.
+
+1. **Railway:** create a project with a MySQL database and a service built from `api/` (it uses `api/Dockerfile`). Attach a volume at `/data`.
+2. Set these on the API service: `DATABASE_URL` (from the MySQL service), `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `COOKIE_SECURE=true`, `UPLOAD_DIR=/data/uploads`, `PORT=8080`, and both `APP_WEB_URL` and `PUBLIC_URL` set to the website address.
+3. **Vercel:** deploy `web/` and set `APP_API_PROXY` to the API's Railway address.
+4. Phones then use the website address directly, so no tunnel is needed.
+
+The API loads `api/seed.sql` into an empty database on its first start, if that file is present. It is not in the repository, because it holds password hashes. On a small Railway database, creating the tables can take a long time.
 
 ## Troubleshooting
 

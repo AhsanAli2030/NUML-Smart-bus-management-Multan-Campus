@@ -2,7 +2,7 @@
 .env
 .env.*
 !.env.example
-demo-logins.txt*
+demo-logins*
 .public-url
 
 # installed and built
@@ -22,3 +22,5 @@ api/pgdata*
 
 # files people upload
 api/uploads/
+!web/.env.production
+api/seed.sql
