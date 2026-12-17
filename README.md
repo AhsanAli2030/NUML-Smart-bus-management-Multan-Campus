@@ -21,13 +21,26 @@ The transport office runs applications, fees, bus cards, routes, trips and the f
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479a1?logo=mysql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06b6d4?logo=tailwindcss&logoColor=white)
 
-[Features](#features) · [Screenshots](#screenshots) · [How tracking works](#how-live-tracking-works) · [Get started](#get-started) · [Connect a phone](#connect-a-phone-as-gps) · [Troubleshooting](#troubleshooting)
+[Try the live demo](#try-the-live-demo) · [Features](#features) · [Screenshots](#screenshots) · [How tracking works](#how-live-tracking-works) · [Get started](#get-started) · [Connect a phone](#connect-a-phone-as-gps) · [Troubleshooting](#troubleshooting)
 
 <img src="docs/images/live-tracking.gif" alt="Live map with five buses moving through Multan" width="860">
 
 </div>
 
 > Final year project. The names, routes and records shown here are demo data, not official NUML information.
+
+## Try the live demo
+
+Open **https://numl-smart-bus.vercel.app** and sign in with any of these accounts to see each role.
+
+| Role | Email | Password | What you see |
+|---|---|---|---|
+| Admin | `larsredmond@bustrackr.dev` | `Numl-8jj5-jdca-mc8a` | Everything, including users and settings |
+| Transport Head | `imogendahl@bustrackr.dev` | `Numl-qcrb-ehvh-k59a` | The transport office: applications, fees, cards, routes, fleet map, connect phones |
+| Driver | `sorenmacaulay@bustrackr.dev` | `Numl-wqej-7dhk-vrgf` | Trips, scanning cards, sharing location |
+| Student | `zainablozano@bustrackr.dev` | `Numl-5duy-qrnv-3y7b` | Own bus on the live map, bus card, fees, complaints |
+
+These passwords work only on the live demo site and open demo data only. A local install makes its own passwords (see [Demo accounts](#demo-accounts)).
 
 ## Features
 
@@ -232,7 +245,7 @@ The API loads `api/seed.sql` into an empty database on its first start, if that 
 
 ## Security
 
-- `api/.env`, `demo-logins.txt` and tunnel tokens are never committed.
+- `api/.env`, `demo-logins.txt` and tunnel tokens are never committed. The only passwords in this README are for the demo accounts on the live site.
 - The first start replaces the sign-in secrets and every password.
 - The API listens only on the local computer. Phones reach it through the web app over https.
 - A connected phone can only send positions for its own bus.
